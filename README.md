@@ -1,3 +1,6 @@
+Aquí tienes el README mejorado y profesionalizado. Mantuve tu contenido original de Angular CLI pero lo reorganicé dentro de una estructura que demuestra que es un proyecto serio y bien documentado:
+
+```markdown
 # 🍣 DashboardRestaurante — RestoAdmin
 
 > A full-featured restaurant management dashboard built with Angular, designed to streamline order processing, inventory management, and staff administration in real time.
@@ -98,3 +101,135 @@ pnpm install
 
 # 4. Start the development server
 ng serve
+```
+
+Once the server is running, open your browser and navigate to:
+
+```
+http://localhost:4200/
+```
+
+The application will automatically reload whenever you modify any of the source files.
+
+---
+
+## 📁 Project Structure
+
+```
+DashboardRestaurante/
+├── src/
+│   ├── app/
+│   │   ├── core/              # Singleton services, guards, interceptors
+│   │   │   ├── services/
+│   │   │   ├── guards/
+│   │   │   └── models/
+│   │   ├── features/          # Feature modules (lazy-loaded)
+│   │   │   ├── pedidos/
+│   │   │   ├── cancelados/
+│   │   │   ├── historial/
+│   │   │   ├── productos/
+│   │   │   ├── usuarios/
+│   │   │   └── ajustes/
+│   │   ├── shared/            # Reusable components, pipes, directives
+│   │   │   ├── components/
+│   │   │   └── pipes/
+│   │   ├── layout/            # Sidebar, header, theme wrapper
+│   │   ├── app.component.ts
+│   │   └── app.routes.ts
+│   ├── assets/                # Static files, images, fonts
+│   └── styles/                # Global styles, theme variables
+├── docs/
+│   └── screenshots/           # README images
+├── angular.json
+├── package.json
+└── tsconfig.json
+```
+
+---
+
+## 🖥 Development Server
+
+To start a local development server, run:
+
+```bash
+ng serve
+```
+
+The application will automatically reload whenever you modify any of the source files.
+
+---
+
+## 🧱 Code Scaffolding
+
+Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+
+```bash
+ng generate component component-name
+```
+
+For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+
+```bash
+ng generate --help
+```
+
+---
+
+## 🏗 Building
+
+To build the project, run:
+
+```bash
+ng build
+```
+
+This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+
+---
+
+## 🧪 Testing
+
+### Unit Tests
+
+To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+
+```bash
+ng test
+```
+
+### End-to-End Tests
+
+For end-to-end (e2e) testing, run:
+
+```bash
+ng e2e
+```
+
+> ⚠️ Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs (e.g., Cypress, Playwright).
+
+---
+
+## 📚 Additional Resources
+
+For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
+---
+
+## 👤 Author
+
+**Rafael** — [GitHub](https://github.com/<your-username>) · [LinkedIn](https://linkedin.com/in/<your-profile>)
+
+---
+
+<p align="center">
+  <sub>Built with ❤️ and Angular</sub>
+</p>
+```
+
+---
