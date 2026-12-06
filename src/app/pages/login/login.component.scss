@@ -195,3 +195,16 @@
   letter-spacing: 0.1em;
   margin: 0;
 }
+
+.forgot-link {
+  display: block;
+  margin-top: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: #2563eb;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

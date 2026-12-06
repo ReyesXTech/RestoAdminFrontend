@@ -25,6 +25,12 @@ export class DataService {
   login(identifier: string, password: string): Promise<boolean> {
     return this.authService.login({ identifier, password });
   }
+  forgotPassword(email: string): Promise<boolean> {
+    return this.authService.forgotPassword(email);
+  }
+  resetPassword(token: string, newPassword: string): Promise<boolean> {
+    return this.authService.resetPassword(token, newPassword);
+  }
   logout(): void {
     this.authService.logout();
   }

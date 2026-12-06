@@ -60,6 +60,28 @@ export class AuthService {
     }
   }
 
+  async forgotPassword(email: string): Promise<boolean> {
+    try {
+      await firstValueFrom(
+        this.http.post(`${this.apiUrl}/auth/forgot-password`, { email }),
+      );
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async resetPassword(token: string, newPassword: string): Promise<boolean> {
+    try {
+      await firstValueFrom(
+        this.http.post(`${this.apiUrl}/auth/reset-password`, { token, newPassword }),
+      );
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   logout(): void {
     const token = this._token();
     if (token) {
