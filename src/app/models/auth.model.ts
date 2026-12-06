@@ -1,5 +1,6 @@
 export interface LoginCommand {
-  fullName: string;
+  /** Email o nombre de usuario. El backend acepta ambos. */
+  identifier: string;
   password: string;
 }
 

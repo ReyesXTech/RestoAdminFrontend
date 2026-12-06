@@ -14,7 +14,7 @@ export class LoginComponent {
   private dataService = inject(DataService);
   private router = inject(Router);
 
-  fullName = '';
+  identifier = '';
   password = '';
   error = signal(false);
   loading = signal(false);
@@ -24,7 +24,7 @@ export class LoginComponent {
     this.loading.set(true);
 
     try {
-      const success = await this.dataService.login(this.fullName, this.password);
+      const success = await this.dataService.login(this.identifier, this.password);
       if (success) {
         this.router.navigate(['/pedidos']);
       } else {

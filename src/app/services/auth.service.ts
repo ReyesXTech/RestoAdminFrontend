@@ -44,6 +44,7 @@ export class AuthService {
       const user: UserResponse = {
         id: response.userId,
         fullName: response.fullName,
+        email: null,
         phone: null,
         role: response.role as any,
         createdAtUtc: new Date().toISOString(),

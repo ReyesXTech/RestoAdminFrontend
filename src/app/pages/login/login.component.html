@@ -15,14 +15,15 @@
     <div class="login-card">
       <form class="login-form" (ngSubmit)="onSubmit()">
         <div class="form-group">
-          <label for="fullName">Nombre de usuario</label>
+          <label for="identifier">Email o usuario</label>
           <input
-            id="fullName"
-            name="fullName"
+            id="identifier"
+            name="identifier"
             type="text"
-            [(ngModel)]="fullName"
+            [(ngModel)]="identifier"
             required
-            placeholder="ej. Juan Pérez"
+            placeholder="tu@email.com"
+            autocomplete="username"
             [disabled]="loading()"
           />
         </div>

@@ -22,8 +22,8 @@ export class DataService {
   readonly isLoggedIn = this.authService.isLoggedIn;
   readonly currentUser = this.authService.currentUser;
 
-  login(fullName: string, password: string): Promise<boolean> {
-    return this.authService.login({ fullName, password });
+  login(identifier: string, password: string): Promise<boolean> {
+    return this.authService.login({ identifier, password });
   }
   logout(): void {
     this.authService.logout();

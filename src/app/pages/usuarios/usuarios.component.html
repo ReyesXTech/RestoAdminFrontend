@@ -126,6 +126,16 @@
 
       <div class="modal-body">
         <div class="form-group">
+          <label>Email (para iniciar sesión)</label>
+          <input
+            [(ngModel)]="formEmail"
+            name="email"
+            type="email"
+            placeholder="usuario@restaurante.com"
+          />
+        </div>
+
+        <div class="form-group">
           <label>Nombre Completo</label>
           <input [(ngModel)]="formName" name="name" type="text" placeholder="Ej: Juan Pérez" />
         </div>

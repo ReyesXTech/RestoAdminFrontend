@@ -3,6 +3,7 @@ import { UserRole } from './common.models';
 // ------------------- Crear usuario -------------------
 export interface CreateUserCommand {
   fullName: string;
+  email: string;
   phone: string;
   role: UserRole;
   password: string;
@@ -15,6 +16,7 @@ export interface GetAllUsersQuery {} // vacío
 export interface UserResponse {
   id: string;
   fullName: string;
+  email?: string | null;
   phone?: string | null;
   role: UserRole; // antes string → ahora enum
   photoUrl?: string | null;
@@ -32,6 +34,7 @@ export interface GetUserByIdQuery {
 export interface UpdateUserCommand {
   id: string;
   fullName: string;
+  email?: string | null;
   phone?: string | null;
   role?: UserRole | null;
   password?: string | null;

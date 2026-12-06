@@ -44,6 +44,7 @@ export class UsuariosComponent implements OnInit {
   editingId: string | null = null;
 
   formName = '';
+  formEmail = '';
   formPhoneCountryCode = '+53';
   formPhoneNationalNumber = '';
   formRole: UserRole = UserRole.Operador;
@@ -72,6 +73,7 @@ export class UsuariosComponent implements OnInit {
 
   openAddModal(): void {
     this.formName = '';
+    this.formEmail = '';
     this.formPhoneCountryCode = '+53';
     this.formPhoneNationalNumber = '';
     this.formPassword = '';
@@ -83,6 +85,7 @@ export class UsuariosComponent implements OnInit {
 
   openEditModal(user: UserResponse): void {
     this.formName = user.fullName;
+    this.formEmail = user.email ?? '';
     // Dividir el teléfono en código y número
     const phoneInfo = this.parsePhone(user.phone || '');
     this.formPhoneCountryCode = phoneInfo.countryCode;
@@ -151,12 +154,19 @@ export class UsuariosComponent implements OnInit {
   async saveUser(): Promise<void> {
     if (!this.formName.trim() || !this.formPhoneNationalNumber.trim()) return;
 
+    // El email es obligatorio al crear: es el identificador de login.
+    if (this.modalMode === 'add' && !this.formEmail.trim()) {
+      this.toastService.show('El email es obligatorio para nuevos usuarios', 'error');
+      return;
+    }
+
     const fullPhone = this.formPhoneCountryCode + this.formPhoneNationalNumber;
 
     try {
       if (this.modalMode === 'add') {
         await this.dataService.addUser({
           fullName: this.formName,
+          email: this.formEmail.trim(),
           phone: fullPhone,
           role: this.formRole,
           password: this.formPassword,
@@ -165,6 +175,7 @@ export class UsuariosComponent implements OnInit {
         await this.dataService.updateUser({
           id: this.editingId,
           fullName: this.formName,
+          email: this.formEmail.trim() || undefined,
           phone: fullPhone,
           role: this.formRole,
           password: this.formPassword || undefined,
