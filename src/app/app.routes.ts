@@ -19,6 +19,11 @@ export const routes: Routes = [
       import('./pages/reset-password/reset-password.component').then(m => m.ResetPasswordComponent),
   },
   {
+    path: 'accept-invitation',
+    loadComponent: () =>
+      import('./pages/accept-invitation/accept-invitation.component').then(m => m.AcceptInvitationComponent),
+  },
+  {
     path: '',
     component: LayoutComponent,
     canActivate: [authGuard],

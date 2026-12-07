@@ -9,6 +9,14 @@ export interface CreateUserCommand {
   password: string;
 }
 
+// ------------------- Invitar usuario -------------------
+export interface InviteUserCommand {
+  fullName: string;
+  email: string;
+  phone: string;
+  role: UserRole;
+}
+
 // ------------------- Listar todos los usuarios -------------------
 export interface GetAllUsersQuery {} // vacío
 

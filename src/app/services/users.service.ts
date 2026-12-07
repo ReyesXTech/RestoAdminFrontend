@@ -4,6 +4,7 @@ import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
 import {
   CreateUserCommand,
+  InviteUserCommand,
   UserResponse,
   UpdateUserCommand,
   DeleteUserCommand,
@@ -30,6 +31,12 @@ export class UsersService {
 
   createUser(command: CreateUserCommand): Promise<string> {
     return firstValueFrom(this.http.post<string>(`${this.apiUrl}/users`, command));
+  }
+
+  inviteUser(command: InviteUserCommand): Promise<{ invitationId: string }> {
+    return firstValueFrom(
+      this.http.post<{ invitationId: string }>(`${this.apiUrl}/users/invitations`, command),
+    );
   }
 
   updateUser(command: UpdateUserCommand): Promise<void> {

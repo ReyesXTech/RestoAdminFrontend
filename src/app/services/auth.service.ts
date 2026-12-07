@@ -82,6 +82,17 @@ export class AuthService {
     }
   }
 
+  async acceptInvitation(token: string, password: string): Promise<boolean> {
+    try {
+      await firstValueFrom(
+        this.http.post(`${this.apiUrl}/auth/accept-invitation`, { token, password }),
+      );
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   logout(): void {
     const token = this._token();
     if (token) {

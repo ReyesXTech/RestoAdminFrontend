@@ -9,12 +9,20 @@
       </svg>
       Gestión de Usuarios
     </h1>
-    <button (click)="openAddModal()" class="add-btn">
-      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
-      </svg>
-      NUEVO USUARIO
-    </button>
+    <div style="display: flex; gap: 8px">
+      <button (click)="openInviteModal()" class="add-btn" style="background: #0ea5e9">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+        </svg>
+        INVITAR
+      </button>
+      <button (click)="openAddModal()" class="add-btn">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" />
+        </svg>
+        NUEVO USUARIO
+      </button>
+    </div>
   </div>
 
   <!-- Table -->
@@ -110,7 +118,7 @@
   <div class="modal-overlay">
     <div class="modal-content modal-fade-in" (click)="$event.stopPropagation()">
       <div class="modal-header">
-        <h3>{{ modalMode === 'add' ? 'Nuevo Usuario' : 'Editar Usuario' }}</h3>
+        <h3>{{ modalMode === 'add' ? 'Nuevo Usuario' : modalMode === 'edit' ? 'Editar Usuario' : 'Invitar Usuario' }}</h3>
         <button (click)="closeModal()" class="close-btn">
           <svg
             class="w-6 h-6"
@@ -171,23 +179,29 @@
           </select>
         </div>
 
-        <div class="form-group">
-          <label>
-            {{ modalMode === 'add' ? 'Contraseña' : 'Nueva contraseña (opcional)' }}
-          </label>
-          <input
-            [(ngModel)]="formPassword"
-            name="password"
-            type="password"
-            [placeholder]="modalMode === 'add' ? '••••••••' : 'Dejar vacío para mantener actual'"
-          />
-        </div>
+        @if (modalMode !== 'invite') {
+          <div class="form-group">
+            <label>
+              {{ modalMode === 'add' ? 'Contraseña' : 'Nueva contraseña (opcional)' }}
+            </label>
+            <input
+              [(ngModel)]="formPassword"
+              name="password"
+              type="password"
+              [placeholder]="modalMode === 'add' ? '••••••••' : 'Dejar vacío para mantener actual'"
+            />
+          </div>
+        } @else {
+          <p style="font-size: 13px; color: #6b7280; margin: 0">
+            Le enviaremos un correo para que cree su propia contraseña. Tú nunca la ves.
+          </p>
+        }
       </div>
 
       <div class="modal-footer">
         <button (click)="closeModal()" class="cancel">Cancelar</button>
         <button (click)="saveUser()" class="save">
-          {{ modalMode === 'add' ? 'Crear' : 'Actualizar' }}
+          {{ modalMode === 'add' ? 'Crear' : modalMode === 'edit' ? 'Actualizar' : 'Enviar invitación' }}
         </button>
       </div>
     </div>

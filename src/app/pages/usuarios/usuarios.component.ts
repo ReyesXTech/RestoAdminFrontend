@@ -40,7 +40,7 @@ export class UsuariosComponent implements OnInit {
   userToDelete = signal<UserResponse | null>(null);
 
   showModal = false;
-  modalMode: 'add' | 'edit' = 'add';
+  modalMode: 'add' | 'edit' | 'invite' = 'add';
   editingId: string | null = null;
 
   formName = '';
@@ -95,6 +95,18 @@ export class UsuariosComponent implements OnInit {
     this.showModal = true;
     this.editingId = user.id;
     this.modalMode = 'edit';
+  }
+
+  openInviteModal(): void {
+    this.formName = '';
+    this.formEmail = '';
+    this.formPhoneCountryCode = '+53';
+    this.formPhoneNationalNumber = '';
+    this.formPassword = '';
+    this.formRole = UserRole.Operador;
+    this.showModal = true;
+    this.editingId = null;
+    this.modalMode = 'invite';
   }
 
   closeModal(): void {
@@ -154,15 +166,27 @@ export class UsuariosComponent implements OnInit {
   async saveUser(): Promise<void> {
     if (!this.formName.trim() || !this.formPhoneNationalNumber.trim()) return;
 
-    // El email es obligatorio al crear: es el identificador de login.
-    if (this.modalMode === 'add' && !this.formEmail.trim()) {
-      this.toastService.show('El email es obligatorio para nuevos usuarios', 'error');
+    // El email es obligatorio al crear y al invitar: es el identificador de login.
+    if (this.modalMode !== 'edit' && !this.formEmail.trim()) {
+      this.toastService.show('El email es obligatorio', 'error');
       return;
     }
 
     const fullPhone = this.formPhoneCountryCode + this.formPhoneNationalNumber;
 
     try {
+      if (this.modalMode === 'invite') {
+        await this.dataService.inviteUser({
+          fullName: this.formName,
+          email: this.formEmail.trim(),
+          phone: fullPhone,
+          role: this.formRole,
+        });
+        this.toastService.show('Invitación enviada por correo', 'success');
+        this.closeModal();
+        return;
+      }
+
       if (this.modalMode === 'add') {
         await this.dataService.addUser({
           fullName: this.formName,

@@ -25,11 +25,17 @@ export class DataService {
   login(identifier: string, password: string): Promise<boolean> {
     return this.authService.login({ identifier, password });
   }
+  inviteUser(command: import('../models').InviteUserCommand): Promise<{ invitationId: string }> {
+    return this.usersService.inviteUser(command);
+  }
   forgotPassword(email: string): Promise<boolean> {
     return this.authService.forgotPassword(email);
   }
   resetPassword(token: string, newPassword: string): Promise<boolean> {
     return this.authService.resetPassword(token, newPassword);
+  }
+  acceptInvitation(token: string, password: string): Promise<boolean> {
+    return this.authService.acceptInvitation(token, password);
   }
   logout(): void {
     this.authService.logout();
