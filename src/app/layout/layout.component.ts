@@ -1,7 +1,8 @@
-import { Component, inject, signal, computed } from '@angular/core';
+import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive, Router } from '@angular/router';
 import { DataService } from '../services/data.service';
 import { ThemeService, Theme } from '../services/theme.service';
+import { TenantSettingsService } from '../services/tenant-settings.service';
 import { UserRole } from '../models';
 
 @Component({
@@ -11,10 +12,11 @@ import { UserRole } from '../models';
   templateUrl: './layout.component.html',
   styleUrls: ['./layout.component.scss'],
 })
-export class LayoutComponent {
+export class LayoutComponent implements OnInit {
   private router = inject(Router);
   private dataService = inject(DataService);
   private themeService = inject(ThemeService);
+  private tenantSettings = inject(TenantSettingsService);
 
   currentUser = this.dataService.currentUser;
   currentTheme = this.themeService.currentTheme;
@@ -22,12 +24,29 @@ export class LayoutComponent {
   settingsOpen = signal(false);
   sidebarOpen = signal(false);
 
+  ngOnInit(): void {
+    this.tenantSettings.load();
+  }
+
+  readonly trialDaysLeft = computed(() => {
+    const settings = this.tenantSettings.settings();
+    if (!settings?.trialEndsAtUtc || settings.status !== 'Trial') return null;
+
+    const end = new Date(settings.trialEndsAtUtc).getTime();
+    const days = Math.ceil((end - Date.now()) / 86_400_000);
+    return days >= 0 && days <= 7 ? days : null;
+  });
+
   readonly pageTitles: Record<string, string> = {
     '/pedidos': 'Pedidos',
     '/productos': 'Productos',
     '/usuarios': 'Usuarios',
     '/cancelados': 'Pedidos Cancelados',
     '/historial': 'Historial',
+    '/resumen': 'Resumen',
+    '/clientes': 'Clientes',
+    '/configuracion': 'Configuración',
+    '/ayuda': 'Ayuda',
   };
 
   readonly UserRole = UserRole;

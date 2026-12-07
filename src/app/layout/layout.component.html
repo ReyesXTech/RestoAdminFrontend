@@ -261,6 +261,17 @@
 
     <!-- Content -->
     <main class="content">
+      @if (trialDaysLeft() !== null) {
+        <div class="trial-banner">
+          <span>
+            Tu prueba vence en {{ trialDaysLeft() }}
+            {{ trialDaysLeft() === 1 ? 'día' : 'días' }}.
+          </span>
+          <a href="https://wa.me/5359497049" target="_blank" rel="noopener noreferrer">
+            Activar mi plan
+          </a>
+        </div>
+      }
       <router-outlet />
     </main>
   </div>
