@@ -54,6 +54,11 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/usuarios/usuarios.component').then(m => m.UsuariosComponent),
       },
+      {
+        path: 'auditoria',
+        loadComponent: () =>
+          import('./pages/auditoria/auditoria.component').then(m => m.AuditoriaComponent),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

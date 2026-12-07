@@ -6,6 +6,7 @@ import { UsersService } from './users.service';
 import { ExchangeService } from './exchange.service';
 import { CustomersService } from './customers.service';
 import { ImagesService } from './images.service';
+import { AuditService } from './audit.service';
 import { ProductCategory, ProductResponse, Currency } from '../models';
 
 @Injectable({ providedIn: 'root' })
@@ -17,6 +18,7 @@ export class DataService {
   private exchangeService = inject(ExchangeService);
   private customersService = inject(CustomersService);
   private imagesService = inject(ImagesService);
+  private auditService = inject(AuditService);
 
   // ==================== AUTH ====================
   readonly isLoggedIn = this.authService.isLoggedIn;
@@ -39,6 +41,13 @@ export class DataService {
   }
   logout(): void {
     void this.authService.logout();
+  }
+
+  // ==================== AUDITORÍA ====================
+  readonly auditLogs = this.auditService.logs;
+  readonly auditLoading = this.auditService.loading;
+  loadAuditLog(): void {
+    this.auditService.load();
   }
 
   // ==================== ORDERS ====================

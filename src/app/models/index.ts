@@ -2,6 +2,7 @@
 export * from './common.models';
 
 // Exportar modelos específicos
+export * from './audit.models';
 export * from './auth.model';
 export * from './customer.models';
 export * from './exchange-rate.models';
