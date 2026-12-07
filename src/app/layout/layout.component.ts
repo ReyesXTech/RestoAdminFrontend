@@ -1,27 +1,24 @@
 import { Component, OnInit, inject, signal, computed } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive, Router } from '@angular/router';
 import { DataService } from '../services/data.service';
-import { ThemeService, Theme } from '../services/theme.service';
 import { TenantSettingsService } from '../services/tenant-settings.service';
 import { UserRole } from '../models';
+import { SettingsModalComponent } from '../shared/components/settings-modal/settings-modal.component';
 
 @Component({
   selector: 'app-layout',
   standalone: true,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, SettingsModalComponent],
   templateUrl: './layout.component.html',
   styleUrls: ['./layout.component.scss'],
 })
 export class LayoutComponent implements OnInit {
   private router = inject(Router);
   private dataService = inject(DataService);
-  private themeService = inject(ThemeService);
   private tenantSettings = inject(TenantSettingsService);
 
   currentUser = this.dataService.currentUser;
-  currentTheme = this.themeService.currentTheme;
-  previewEnabled = this.themeService.previewEnabled;
-  settingsOpen = signal(false);
+  settingsModalOpen = signal(false);
   sidebarOpen = signal(false);
 
   ngOnInit(): void {
@@ -45,7 +42,6 @@ export class LayoutComponent implements OnInit {
     '/historial': 'Historial',
     '/resumen': 'Resumen',
     '/clientes': 'Clientes',
-    '/configuracion': 'Configuración',
     '/ayuda': 'Ayuda',
     '/estilo': 'Guía de estilo',
   };
@@ -61,11 +57,7 @@ export class LayoutComponent implements OnInit {
   }
 
   toggleSettings(): void {
-    this.settingsOpen.update((open) => !open);
-  }
-
-  setTheme(theme: Theme): void {
-    this.themeService.setTheme(theme);
+    this.settingsModalOpen.update((open) => !open);
   }
 
   toggleSidebar(): void {
@@ -76,8 +68,12 @@ export class LayoutComponent implements OnInit {
     this.sidebarOpen.set(false);
   }
 
-  togglePreview(): void {
-    this.themeService.togglePreview();
+  openSettings(): void {
+    this.settingsModalOpen.set(true);
+  }
+
+  closeSettings(): void {
+    this.settingsModalOpen.set(false);
   }
 
   readonly isAdmin = computed(() => {
