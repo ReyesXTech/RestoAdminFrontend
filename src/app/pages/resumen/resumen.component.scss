@@ -4,6 +4,6 @@
   display: inline-block;
   height: 8px;
   border-radius: 999px;
-  background: linear-gradient(90deg, #6366f1, #a5b4fc);
+  background: linear-gradient(90deg, var(--brand), var(--brand-hover));
   min-width: 4px;
 }

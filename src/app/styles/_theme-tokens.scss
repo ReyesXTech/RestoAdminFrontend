@@ -1,29 +1,118 @@
 // ==========================================
-// THEME TOKENS - CSS Custom Properties
+// DESIGN TOKENS — fuente única de verdad
 // ==========================================
+// Capas: primitivos (_variables.scss) -> semánticos (este archivo) -> componentes.
+// Los componentes NO deben usar hex ni tamaños fuera de esta escala.
 
-// Light Theme (default)
 :root {
-  // App background
-  --app-bg: #{color(gray-100)};
+  // ---------- Tipografía ----------
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  // Surface backgrounds
-  --surface-bg: #{color(white)};
-  --surface-muted: #{color(gray-50)};
-  --surface-header: #{color(white)};
+  --text-xs: 0.75rem;    // 12px
+  --text-sm: 0.875rem;   // 14px
+  --text-base: 1rem;     // 16px
+  --text-lg: 1.125rem;   // 18px
+  --text-xl: 1.25rem;    // 20px
+  --text-2xl: 1.5rem;    // 24px
+  --text-3xl: 1.875rem;  // 30px
 
-  // Borders
-  --border-color: #{color(gray-200)};
-  --border-light: #{color(gray-100)};
-  --border-muted: #{color(gray-50)};
+  --leading-xs: 1rem;
+  --leading-sm: 1.25rem;
+  --leading-base: 1.5rem;
+  --leading-lg: 1.75rem;
+  --leading-xl: 1.75rem;
+  --leading-2xl: 2rem;
+  --leading-3xl: 2.25rem;
 
-  // Text colors
-  --text-primary: #{color(gray-800)};
-  --text-secondary: #{color(gray-500)};
-  --text-tertiary: #{color(gray-400)};
-  --text-disabled: #{color(gray-300)};
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
 
-  // Sidebar colors
+  // ---------- Superficies ----------
+  --bg-canvas: #f6f7f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f4f6;
+  --bg-raised: #ffffff;
+
+  // Alias de compatibilidad (código existente)
+  --app-bg: var(--bg-canvas);
+  --surface-bg: var(--bg-surface);
+  --surface-muted: var(--bg-subtle);
+  --surface-header: var(--bg-surface);
+  --bg-card: var(--bg-surface);
+
+  // ---------- Bordes ----------
+  --border: #e5e7eb;
+  --border-strong: #d1d5db;
+  --border-subtle: #f3f4f6;
+
+  --border-color: var(--border);
+  --border-light: var(--border-subtle);
+  --border-muted: var(--border-subtle);
+  --border-color-light: var(--border-subtle);
+
+  // ---------- Texto ----------
+  --text: #111827;
+  --text-primary: var(--text);
+  --text-secondary: #4b5563;
+  --text-muted: #6b7280;
+  --text-tertiary: #9ca3af;
+  --text-disabled: #d1d5db;
+  --text-on-brand: #ffffff;
+  --text-inverse: #ffffff;
+
+  // ---------- Tooltips / superficies inversas ----------
+  --tooltip-bg: #1f2937;
+  --tooltip-bg-hover: #374151;
+
+  // ---------- Marca ----------
+  --brand: #4f46e5;
+  --brand-hover: #4338ca;
+  --brand-soft: #eef2ff;
+  --brand-text: #3730a3;
+
+  // Botones sólidos (no cambian a claro en oscuro)
+  --button-primary-bg: #4f46e5;
+  --button-primary-bg-hover: #4338ca;
+
+  // ---------- Estados ----------
+  --success: #16a34a;
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+  --success-border: #bbf7d0;
+
+  --warning: #d97706;
+  --warning-bg: #fef3c7;
+  --warning-text: #92400e;
+  --warning-border: #fde68a;
+
+  --danger: #dc2626;
+  --danger-bg: #fee2e2;
+  --danger-text: #b91c1c;
+  --danger-border: #fecaca;
+
+  --info: #2563eb;
+  --info-bg: #eff6ff;
+  --info-text: #1e40af;
+  --info-border: #bfdbfe;
+
+  // Piezas de marca que no cambian con el tema
+  --logo-tile-bg: #ffffff;
+  --logo-tile-text: #312e81;
+  --sidebar-accent: #f6d493;
+  --amber-primary: #d97706;
+  --amber-dark: #b45309;
+  --amber-bg: #fffbeb;
+  --amber-border: #fcd34d;
+
+  // Toasts (siempre oscuros, texto claro)
+  --toast-success-bg: #059669;
+  --toast-danger-bg: #dc2626;
+  --toast-text: #ffffff;
+
+  // ---------- Sidebar ----------
   --sidebar-bg: #{color(indigo-900)};
   --sidebar-border: #{color(indigo-800)};
   --sidebar-hover: #{color(indigo-700)};
@@ -32,59 +121,113 @@
   --sidebar-text-muted: #{color(indigo-300)};
   --sidebar-footer-bg: linear-gradient(180deg, #{color(indigo-950)} 0%, #{color(indigo-900)} 100%);
 
-  // Header colors
-  --header-bg: #{color(white)};
-  --header-border: #{color(gray-200)};
-  --header-text: #{color(gray-800)};
+  // ---------- Header ----------
+  --header-bg: var(--bg-surface);
+  --header-border: var(--border);
+  --header-text: var(--text);
 
-  // Brand badge (light mode)
+  // ---------- Badge de marca ----------
   --brand-badge-bg: #{color(red-50)};
   --brand-badge-border: #{color(red-100)};
   --brand-badge-icon: #{color(red-600)};
   --brand-badge-text: #{color(red-700)};
 
-  // Interactive elements
-  --interactive-hover: #{color(indigo-50)};
+  // ---------- Interacción ----------
+  --interactive-hover: var(--brand-soft);
   --interactive-border: #{color(indigo-200)};
   --focus-ring: rgba(99, 102, 241, 0.2);
+  --btn-ghost-bg: var(--bg-subtle);
+  --btn-ghost-hover: var(--border);
+  --modal-overlay: rgba(15, 23, 42, 0.5);
 
-  // Button backgrounds
-  --btn-ghost-bg: #{color(gray-50)};
-  --btn-ghost-hover: #{color(gray-100)};
+  // ---------- Radios ----------
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
 
-  // Modal overlay
-  --modal-overlay: rgba(0, 0, 0, 0.5);
-
-  // Shadow colors
-  --shadow-color: rgba(0, 0, 0, 0.1);
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  // ---------- Sombras ----------
+  --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 24px -6px rgba(15, 23, 42, 0.12);
+  --shadow-xl: 0 20px 32px -8px rgba(15, 23, 42, 0.16);
 }
 
-// Dark Theme
+// ==========================================
+// DARK THEME — paleta propia, no inversión
+// ==========================================
 [data-theme='dark'] {
-  // App background
-  --app-bg: #{color(gray-900)};
+  // Superficies
+  --bg-canvas: #0f1115;
+  --bg-surface: #171a21;
+  --bg-subtle: #1f232b;
+  --bg-raised: #1f232b;
 
-  // Surface backgrounds
-  --surface-bg: #{color(gray-800)};
-  --surface-muted: #{color(gray-700)};
-  --surface-header: #{color(gray-800)};
+  // Bordes
+  --border: #2a2f3a;
+  --border-strong: #3a4150;
+  --border-subtle: #232833;
 
-  // Borders
-  --border-color: #{color(gray-700)};
-  --border-light: #{color(gray-600)};
-  --border-muted: #{color(gray-700)};
+  // Texto
+  --text: #f3f4f6;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-tertiary: #64748b;
+  --text-disabled: #475569;
+  --text-on-brand: #ffffff;
+  --text-inverse: #0f1115;
 
-  // Text colors
-  --text-primary: #{color(gray-100)};
-  --text-secondary: #{color(gray-300)};
-  --text-tertiary: #{color(gray-400)};
-  --text-disabled: #{color(gray-500)};
+  // Tooltips
+  --tooltip-bg: #2a2f3a;
+  --tooltip-bg-hover: #3a4150;
 
-  // Sidebar colors (darker indigo for dark mode)
+  // Marca
+  --brand: #818cf8;
+  --brand-hover: #a5b4fc;
+  --brand-soft: #1e1b4b;
+  --brand-text: #c7d2fe;
+
+  // Botones sólidos
+  --button-primary-bg: #4f46e5;
+  --button-primary-bg-hover: #6366f1;
+
+  // Estados
+  --success: #4ade80;
+  --success-bg: #14351f;
+  --success-text: #86efac;
+  --success-border: #166534;
+
+  --warning: #fbbf24;
+  --warning-bg: #3a2a0a;
+  --warning-text: #fcd34d;
+  --warning-border: #92400e;
+
+  --danger: #f87171;
+  --danger-bg: #3b1414;
+  --danger-text: #fca5a5;
+  --danger-border: #7f1d1d;
+
+  --info: #60a5fa;
+  --info-bg: #12233f;
+  --info-text: #93c5fd;
+  --info-border: #1e40af;
+
+  // Piezas de marca que no cambian con el tema
+  --logo-tile-bg: #ffffff;
+  --logo-tile-text: #312e81;
+  --sidebar-accent: #f6d493;
+  --amber-primary: #d97706;
+  --amber-dark: #b45309;
+  --amber-bg: #fffbeb;
+  --amber-border: #fcd34d;
+
+  // Toasts
+  --toast-success-bg: #059669;
+  --toast-danger-bg: #dc2626;
+  --toast-text: #ffffff;
+
+  // Sidebar
   --sidebar-bg: #{color(indigo-950)};
   --sidebar-border: #{color(indigo-900)};
   --sidebar-hover: #{color(indigo-800)};
@@ -93,33 +236,28 @@
   --sidebar-text-muted: #{color(indigo-200)};
   --sidebar-footer-bg: linear-gradient(180deg, #{color(gray-900)} 0%, #{color(indigo-950)} 100%);
 
-  // Header colors
-  --header-bg: #{color(gray-800)};
-  --header-border: #{color(gray-700)};
-  --header-text: #{color(gray-100)};
+  // Header
+  --header-bg: var(--bg-surface);
+  --header-border: var(--border);
+  --header-text: var(--text);
 
-  // Brand badge (dark mode - adjusted for contrast)
+  // Badge de marca
   --brand-badge-bg: #{color(gray-700)};
   --brand-badge-border: #{color(gray-600)};
   --brand-badge-icon: #{color(red-400)};
   --brand-badge-text: #{color(red-300)};
 
-  // Interactive elements
-  --interactive-hover: #{color(indigo-900)};
-  --interactive-border: #{color(indigo-700)};
-  --focus-ring: rgba(99, 102, 241, 0.3);
+  // Interacción
+  --interactive-hover: var(--bg-subtle);
+  --interactive-border: var(--border-strong);
+  --focus-ring: rgba(129, 140, 248, 0.35);
+  --btn-ghost-bg: var(--bg-subtle);
+  --btn-ghost-hover: var(--border);
+  --modal-overlay: rgba(0, 0, 0, 0.65);
 
-  // Button backgrounds
-  --btn-ghost-bg: #{color(gray-700)};
-  --btn-ghost-hover: #{color(gray-600)};
-
-  // Modal overlay (slightly lighter for dark mode)
-  --modal-overlay: rgba(0, 0, 0, 0.6);
-
-  // Shadow colors (softer for dark mode)
-  --shadow-color: rgba(0, 0, 0, 0.3);
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+  // Sombras
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 24px -6px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 20px 32px -8px rgba(0, 0, 0, 0.6);
 }

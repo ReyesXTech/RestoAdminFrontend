@@ -43,7 +43,7 @@
 .app-container {
   display: flex;
   height: 100vh;
-  background-color: color(gray-100);
+  background-color: var(--bg-subtle);
   overflow: hidden;
 }
 
@@ -71,19 +71,19 @@
       height: 8px;
     }
     &::-webkit-scrollbar-track {
-      background: #1f2937; // surface-bg oscuro
+      background: var(--tooltip-bg); // surface-bg oscuro
       border-radius: 10px;
     }
     &::-webkit-scrollbar-thumb {
-      background: #00050b; // border-light
+      background: var(--border-strong); // border-light
       border-radius: 10px;
       &:hover {
-        background: #6b7280; // un poco más claro al pasar el ratón
+        background: var(--border-strong); // un poco más claro al pasar el ratón
       }
     }
 
     // Firefox
-    scrollbar-color: #4b5563 #1f2937;
+    scrollbar-color: var(--text-secondary) var(--tooltip-bg);
     scrollbar-width: thin;
   }
 }

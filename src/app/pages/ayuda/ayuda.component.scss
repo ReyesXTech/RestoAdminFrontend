@@ -5,13 +5,13 @@
   gap: 0.6rem;
 
   details {
-    background-color: var(--bg-card, #fff);
-    border: 1px solid var(--border-color, #e5e7eb);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-color, var(--border));
     border-radius: 0.5rem;
     padding: 0 1rem;
 
     &[open] {
-      border-color: color(indigo-300);
+      border-color: var(--interactive-border);
     }
   }
 
@@ -19,8 +19,8 @@
     cursor: pointer;
     list-style: none;
     padding: 0.9rem 0;
-    font-weight: 600;
-    font-size: 0.9rem;
+    font-weight: var(--weight-semibold);
+    font-size: var(--text-sm);
     color: var(--text-primary);
 
     &::-webkit-details-marker {
@@ -30,13 +30,13 @@
 
   p {
     margin: 0 0 0.9rem;
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
     line-height: 1.6;
     color: var(--text-secondary);
 
     a {
-      color: color(indigo-600);
-      font-weight: 600;
+      color: var(--brand);
+      font-weight: var(--weight-semibold);
     }
   }
 }

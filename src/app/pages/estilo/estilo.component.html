@@ -1,0 +1,100 @@
+<div class="dashboard-page">
+  <div class="dashboard-header">
+    <div>
+      <h1>Guía de estilo</h1>
+      <p class="subtitle">
+        El sistema que usan todas las pantallas. Cambia el tema en Ajustes para verlo en claro y
+        oscuro.
+      </p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Tipografía</h2>
+  <div class="table-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Token</th>
+          <th>Tamaño / interlineado</th>
+          <th>Uso</th>
+          <th>Muestra</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (t of typeScale; track t.token) {
+          <tr>
+            <td class="num">{{ t.token }}</td>
+            <td class="num">{{ t.size }}</td>
+            <td class="muted">{{ t.use }}</td>
+            <td>
+              <span [style.font-size]="'var(' + t.token + ')'">Pedido listo</span>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <h2 class="section-title">Superficies</h2>
+  <div class="swatch-grid">
+    @for (s of surfaces; track s.token) {
+      <div class="swatch-card">
+        <div class="swatch" [style.background]="'var(' + s.token + ')'"></div>
+        <code>{{ s.token }}</code>
+        <span>{{ s.label }}</span>
+      </div>
+    }
+  </div>
+
+  <h2 class="section-title">Texto y marca</h2>
+  <div class="swatch-grid">
+    @for (c of textColors; track c.token) {
+      <div class="swatch-card">
+        <div class="swatch" [style.background]="'var(' + c.token + ')'"></div>
+        <code>{{ c.token }}</code>
+        <span>{{ c.label }}</span>
+      </div>
+    }
+  </div>
+
+  <h2 class="section-title">Estados</h2>
+  <div class="swatch-grid">
+    @for (s of statusColors; track s.label) {
+      <div class="swatch-card">
+        <div class="status-sample" [style.background]="'var(' + s.bg + ')'" [style.color]="'var(' + s.text + ')'">
+          {{ s.label }}
+        </div>
+        <code>{{ s.token }}</code>
+        <span>{{ s.bg }} / {{ s.text }}</span>
+      </div>
+    }
+  </div>
+
+  <h2 class="section-title">Espaciado (4 / 8 pt)</h2>
+  <div class="spacing-row">
+    @for (s of spacing; track s) {
+      <div class="space-item">
+        <div class="space-box" [style.width.px]="s" [style.height.px]="s"></div>
+        <code>{{ s }}px</code>
+      </div>
+    }
+  </div>
+
+  <h2 class="section-title">Componentes</h2>
+  <div class="comp-card">
+    <div class="comp-row">
+      <button class="btn primary">Botón principal</button>
+      <button class="btn danger">Cancelar pedido</button>
+      <span class="badge ok">Listo</span>
+      <span class="badge warn">Pendiente</span>
+      <span class="badge neutral">Cancelado</span>
+    </div>
+    <div class="comp-row">
+      <div class="form-row" style="width: 280px">
+        <label>Campo de ejemplo</label>
+        <input type="text" placeholder="Escribe aquí…" />
+      </div>
+      <div class="comp-note">Los inputs, tablas y tarjetas usan los mismos tokens.</div>
+    </div>
+  </div>
+</div>

@@ -47,6 +47,7 @@ export class LayoutComponent implements OnInit {
     '/clientes': 'Clientes',
     '/configuracion': 'Configuración',
     '/ayuda': 'Ayuda',
+    '/estilo': 'Guía de estilo',
   };
 
   readonly UserRole = UserRole;

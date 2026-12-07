@@ -84,6 +84,11 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/ayuda/ayuda.component').then(m => m.AyudaComponent),
       },
+      {
+        path: 'estilo',
+        loadComponent: () =>
+          import('./pages/estilo/estilo.component').then(m => m.EstiloComponent),
+      },
     ],
   },
   { path: '**', redirectTo: '' },

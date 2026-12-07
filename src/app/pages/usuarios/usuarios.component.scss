@@ -16,8 +16,8 @@
     margin-bottom: 1.25rem;
 
     h1 {
-      font-size: 1.25rem;
-      font-weight: 700;
+      font-size: var(--text-xl);
+      font-weight: var(--weight-bold);
       color: var(--text-primary);
       display: flex;
       align-items: center;
@@ -26,7 +26,7 @@
       .header-icon {
         width: 1.5rem;
         height: 1.5rem;
-        color: color(indigo-600);
+        color: var(--brand);
       }
     }
 
@@ -34,17 +34,17 @@
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      background-color: color(indigo-700);
-      color: color(white);
-      font-size: 0.75rem;
-      font-weight: 600;
+      background-color: var(--button-primary-bg);
+      color: var(--text-on-brand);
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
       padding: 0.5rem 1rem;
       border-radius: 0.25rem;
       box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.1);
       @include transition(all, 150ms);
 
       &:hover {
-        background-color: color(indigo-800);
+        background-color: var(--button-primary-bg);
       }
 
       svg {
@@ -84,7 +84,7 @@
 
 .user-row:hover .avatar-wrapper {
   transform: scale(1.05);
-  border-color: var(--text-secondary);
+  border-color: var(--border-strong);
 }
 
 .avatar-img {
@@ -128,8 +128,8 @@
 
       th {
         padding: 1rem 1.5rem;
-        font-size: 0.625rem;
-        font-weight: 900;
+        font-size: var(--text-xs);
+        font-weight: var(--weight-bold);
         color: var(--text-secondary);
         text-transform: uppercase;
         letter-spacing: 0.1em;
@@ -166,7 +166,7 @@
 
         &:hover {
           background-color: var(--interactive-hover);
-          box-shadow: inset 3px 0 0 color(indigo-500);
+          box-shadow: inset 3px 0 0 var(--brand);
         }
 
         &.user-row {
@@ -184,21 +184,21 @@
           }
 
           .user-name {
-            font-size: 0.875rem;
-            font-weight: 700;
+            font-size: var(--text-sm);
+            font-weight: var(--weight-bold);
             color: var(--text-primary);
           }
 
           .user-phone,
           .user-email {
-            font-size: 0.875rem;
+            font-size: var(--text-sm);
             color: var(--text-primary);
-            font-weight: 500;
+            font-weight: var(--weight-medium);
           }
 
           .role-badge {
-            font-size: 0.625rem;
-            font-weight: 900;
+            font-size: var(--text-xs);
+            font-weight: var(--weight-bold);
             padding: 0.625rem 1rem;
             border-radius: 0.5rem;
             text-transform: uppercase;
@@ -207,15 +207,15 @@
             white-space: nowrap;
 
             &.admin {
-              background-color: color(purple-100);
-              color: color(purple-700);
-              border-color: color(purple-300);
+              background-color: var(--brand-soft);
+              color: var(--brand-text);
+              border-color: var(--interactive-border);
             }
 
             &.operario {
-              background-color: color(blue-100);
-              color: color(blue-700);
-              border-color: color(blue-300);
+              background-color: var(--info-bg);
+              color: var(--info);
+              border-color: var(--info);
             }
           }
 
@@ -238,20 +238,20 @@
               align-items: center;
               justify-content: center;
               border-radius: 9999px;
-              color: color(gray-400);
+              color: var(--text-muted);
               @include transition(all, 150ms);
 
               &.edit {
                 &:hover {
-                  background-color: color(indigo-50);
-                  color: color(indigo-600);
+                  background-color: var(--brand-soft);
+                  color: var(--brand);
                 }
               }
 
               &.delete {
                 &:hover {
-                  background-color: color(rose-50);
-                  color: color(rose-600);
+                  background-color: var(--danger-bg);
+                  color: var(--danger);
                 }
               }
 
@@ -269,10 +269,10 @@
   .empty-state {
     padding: 2.5rem 1.5rem;
     text-align: center;
-    color: color(gray-400);
-    font-size: 0.875rem;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
     font-style: italic;
-    font-weight: 500;
+    font-weight: var(--weight-medium);
   }
 }
 
@@ -334,8 +334,8 @@
     justify-content: space-between;
 
     h3 {
-      font-size: 1.125rem;
-      font-weight: 900;
+      font-size: var(--text-lg);
+      font-weight: var(--weight-bold);
       color: var(--text-primary);
       text-transform: uppercase;
       letter-spacing: -0.025em;
@@ -364,8 +364,8 @@
 
       label {
         display: block;
-        font-size: 0.625rem;
-        font-weight: 900;
+        font-size: var(--text-xs);
+        font-weight: var(--weight-bold);
         color: var(--text-secondary);
         text-transform: uppercase;
         letter-spacing: 0.1em;
@@ -379,14 +379,14 @@
         border: 1px solid var(--border-color);
         border-radius: 0.75rem;
         padding: 0.75rem 1rem;
-        font-size: 0.875rem;
-        font-weight: 600;
+        font-size: var(--text-sm);
+        font-weight: var(--weight-semibold);
         color: var(--text-primary);
 
         &:focus {
           outline: none;
           box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
-          border-color: color(indigo-500);
+          border-color: var(--brand);
         }
       }
     }
@@ -403,28 +403,28 @@
     button {
       padding: 0.625rem 1.25rem;
       border-radius: 0.75rem;
-      font-size: 0.75rem;
-      font-weight: 900;
+      font-size: var(--text-xs);
+      font-weight: var(--weight-bold);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       @include transition(all, 150ms);
 
       &.cancel {
-        color: color(gray-500);
+        color: var(--text-muted);
 
         &:hover {
-          color: color(gray-700);
-          background-color: color(gray-200);
+          color: var(--text-primary);
+          background-color: var(--bg-subtle);
         }
       }
 
       &.save {
-        background-color: color(indigo-600);
-        color: color(white);
+        background-color: var(--button-primary-bg);
+        color: var(--text-on-brand);
         box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.1);
 
         &:hover {
-          background-color: color(indigo-700);
+          background-color: var(--button-primary-bg);
         }
       }
     }
@@ -459,7 +459,7 @@
     height: 4rem;
     margin: 0 auto 1rem;
     border-radius: 50%;
-    background: linear-gradient(135deg, color(rose-100) 0%, color(rose-200) 100%);
+    background: linear-gradient(135deg, var(--danger-bg) 0%, var(--danger-bg) 100%);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -467,31 +467,31 @@
     svg {
       width: 2rem;
       height: 2rem;
-      color: color(rose-600);
+      color: var(--danger);
     }
   }
 
   .delete-modal-title {
-    font-size: 1.5rem;
-    font-weight: 800;
+    font-size: var(--text-2xl);
+    font-weight: var(--weight-bold);
     color: var(--text-primary);
     margin: 0 0 0.75rem 0;
   }
 
   .delete-modal-message {
-    font-size: 0.9375rem;
+    font-size: var(--text-base);
     color: var(--text-secondary);
     margin: 0 0 0.5rem 0;
     line-height: 1.5;
 
     strong {
       color: var(--text-primary);
-      font-weight: 700;
+      font-weight: var(--weight-bold);
     }
   }
 
   .delete-modal-submessage {
-    font-size: 0.8125rem;
+    font-size: var(--text-sm);
     color: var(--text-tertiary);
     margin: 0 0 1.5rem 0;
     line-height: 1.4;
@@ -510,8 +510,8 @@
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
     border-radius: 0.75rem;
-    font-size: 0.875rem;
-    font-weight: 700;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
     border: none;
     cursor: pointer;
     @include transition(all, 150ms);
@@ -532,8 +532,8 @@
     }
 
     &.delete-modal-btn-danger {
-      background: linear-gradient(135deg, color(rose-500) 0%, color(rose-600) 100%);
-      color: color(white);
+      background: linear-gradient(135deg, var(--danger) 0%, var(--danger) 100%);
+      color: var(--text-on-brand);
       box-shadow: 0 4px 6px -1px rgba(244, 63, 94, 0.3);
 
       &:hover {
@@ -556,7 +556,7 @@
     gap: 0.75rem;
 
     h1 {
-      font-size: 1.125rem;
+      font-size: var(--text-lg);
     }
 
     .add-btn {
@@ -622,8 +622,8 @@
     border-radius: 0.75rem;
     background: var(--surface-bg);
     color: var(--text-primary);
-    font-size: 0.9375rem;
-    font-weight: 600;
+    font-size: var(--text-base);
+    font-weight: var(--weight-semibold);
     cursor: pointer;
     appearance: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
@@ -636,12 +636,12 @@
     text-overflow: ellipsis;
 
     &:hover {
-      border-color: color(indigo-400);
+      border-color: var(--brand);
     }
 
     &:focus {
       outline: none;
-      border-color: color(indigo-500);
+      border-color: var(--brand);
       box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
     }
 

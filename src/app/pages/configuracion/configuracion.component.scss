@@ -1,13 +1,22 @@
 @import '../../styles/dashboard';
 
+.style-link {
+  margin-top: 1.5rem;
+
+  a {
+    font-size: var(--text-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--brand);
+  }
+}
 .save-ok {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #16a34a;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--success);
 }
 
 .save-error {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: #b91c1c;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--danger-text);
 }

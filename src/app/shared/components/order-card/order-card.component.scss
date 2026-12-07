@@ -23,10 +23,10 @@
   }
 
   &.order-pendientes {
-    border-left: 4px solid #f59e0b;
+    border-left: 4px solid var(--warning);
   }
   &.order-listos {
-    border-left: 4px solid #10b981;
+    border-left: 4px solid var(--success);
   }
 
   &.urgent {
@@ -60,8 +60,8 @@
     gap: 0.5rem;
     margin-bottom: 0.75rem;
     .preview-title {
-      font-size: 0.7rem;
-      font-weight: 600;
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
       text-transform: uppercase;
       letter-spacing: 0.5px;
       color: var(--text-secondary);
@@ -80,10 +80,10 @@
     .preview-item {
       display: flex;
       gap: 0.5rem;
-      font-size: 0.8rem;
+      font-size: var(--text-sm);
       padding: 0.25rem 0;
       .preview-item-qty {
-        font-weight: 700;
+        font-weight: var(--weight-bold);
         min-width: 2rem;
         color: var(--text-primary);
       }
@@ -103,14 +103,14 @@
     border-top: 1px solid var(--border-light);
     padding-top: 0.5rem;
     .preview-total-label {
-      font-size: 0.7rem;
-      font-weight: 600;
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
       text-transform: uppercase;
       color: var(--text-secondary);
     }
     .preview-total-amount {
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: var(--text-base);
+      font-weight: var(--weight-bold);
       color: var(--text-primary);
     }
   }
@@ -142,16 +142,16 @@
   gap: 0.75rem;
   flex-wrap: wrap;
   .order-client {
-    font-size: 1.1rem;
-    font-weight: 700;
+    font-size: var(--text-lg);
+    font-weight: var(--weight-bold);
     margin: 0;
     color: var(--text-primary);
   }
   .urgent-badge {
-    background: #ef4444;
+    background: var(--danger);
     color: white;
-    font-size: 0.65rem;
-    font-weight: 700;
+    font-size: var(--text-xs);
+    font-weight: var(--weight-bold);
     padding: 0.2rem 0.6rem;
     border-radius: 2rem;
     letter-spacing: 0.3px;
@@ -180,31 +180,31 @@
     }
 
     &.mark-ready {
-      background: #10b981;
+      background: var(--success);
       color: white;
       &:hover {
-        background: #059669;
+        background: var(--success);
       }
     }
     &.restore {
-      background: #f59e0b;
+      background: var(--warning);
       color: white;
       &:hover {
-        background: #d97706;
+        background: var(--warning);
       }
     }
     &.cancel {
-      background: #ef4444;
+      background: var(--danger);
       color: white;
       &:hover {
-        background: #dc2626;
+        background: var(--danger);
       }
     }
     &.edit {
-      background: #3b82f6; // Azul moderno
+      background: var(--info); // Azul moderno
       color: white;
       &:hover {
-        background: #2563eb;
+        background: var(--info);
       }
     }
   }
@@ -221,7 +221,7 @@
     display: flex;
     align-items: flex-start;
     gap: 0.5rem;
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
     color: var(--text-secondary);
     min-width: 0;
 
@@ -259,7 +259,7 @@
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
     color: var(--text-secondary);
     background: color-mix(in srgb, var(--surface-muted) 95%, black);
     padding: 0.3rem 0.7rem;
@@ -299,17 +299,17 @@
     padding: 0.5rem 0;
     border-top: 1px solid var(--border-light);
     .label {
-      font-size: 0.7rem;
-      font-weight: 600;
+      font-size: var(--text-xs);
+      font-weight: var(--weight-semibold);
       text-transform: uppercase;
       color: var(--text-secondary);
     }
     .value {
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semibold);
       color: var(--text-primary);
       &.urgent {
-        color: #ef4444;
+        color: var(--danger);
       }
     }
   }

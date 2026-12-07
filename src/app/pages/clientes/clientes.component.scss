@@ -1,9 +1,9 @@
 @import '../../styles/dashboard';
 
 .wa-link {
-  color: #16a34a;
-  font-weight: 600;
-  font-size: 0.78rem;
+  color: var(--success);
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-sm);
   text-decoration: none;
 
   &:hover {

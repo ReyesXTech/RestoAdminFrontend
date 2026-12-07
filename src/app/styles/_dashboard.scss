@@ -1,6 +1,9 @@
 @import './variables';
 @import './mixins';
 
+// Estilos compartidos de las páginas de dashboard.
+// Todo cuelga de tokens: no hay hex ni tamaños fuera de la escala.
+
 .dashboard-page {
   padding: 1.25rem;
 }
@@ -13,13 +16,16 @@
   margin-bottom: 1.25rem;
 
   h1 {
-    font-size: 1.25rem;
-    font-weight: 700;
+    font-size: var(--text-2xl);
+    line-height: var(--leading-2xl);
+    font-weight: var(--weight-bold);
     color: var(--text-primary);
+    letter-spacing: -0.02em;
   }
 
   .subtitle {
-    font-size: 0.8rem;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
     color: var(--text-secondary);
     margin-top: 0.25rem;
     max-width: 640px;
@@ -27,17 +33,18 @@
 }
 
 .refresh-btn {
-  background-color: color(indigo-700);
-  color: color(white);
-  font-size: 0.75rem;
-  font-weight: 600;
+  background-color: var(--button-primary-bg);
+  color: var(--text-on-brand);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-sm);
   padding: 0.5rem 1rem;
-  border-radius: 0.25rem;
+  border-radius: var(--radius-md);
   white-space: nowrap;
   @include transition(all, 150ms);
 
   &:hover:not(:disabled) {
-    background-color: color(indigo-800);
+    background-color: var(--button-primary-bg-hover);
   }
 
   &:disabled {
@@ -54,39 +61,44 @@
 }
 
 .stat-card {
-  background-color: var(--bg-card, #fff);
-  border: 1px solid var(--border-color, #e5e7eb);
-  border-radius: 0.5rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: 1rem 1.1rem;
+  box-shadow: var(--shadow-sm);
 
   .stat-label {
-    font-size: 0.7rem;
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--text-secondary);
+    font-weight: var(--weight-semibold);
+    color: var(--text-muted);
   }
 
   .stat-value {
     display: block;
     margin-top: 0.35rem;
-    font-size: 1.5rem;
-    font-weight: 700;
+    font-size: var(--text-2xl);
+    line-height: var(--leading-2xl);
+    font-weight: var(--weight-bold);
     color: var(--text-primary);
-    line-height: 1.2;
   }
 
   .stat-hint {
     display: block;
     margin-top: 0.2rem;
-    font-size: 0.75rem;
-    color: var(--text-secondary);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    color: var(--text-muted);
   }
 }
 
 .table-card {
-  background-color: var(--bg-card, #fff);
-  border: 1px solid var(--border-color, #e5e7eb);
-  border-radius: 0.5rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
   overflow-x: auto;
   margin-bottom: 1.25rem;
 
@@ -97,26 +109,33 @@
 
   th {
     text-align: left;
-    font-size: 0.68rem;
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    color: var(--text-secondary);
+    font-weight: var(--weight-semibold);
+    color: var(--text-muted);
     padding: 0.75rem 1rem;
-    border-bottom: 1px solid var(--border-color, #e5e7eb);
-    background-color: var(--bg-subtle, #f9fafb);
+    border-bottom: 1px solid var(--border);
+    background-color: var(--bg-subtle);
     white-space: nowrap;
   }
 
   td {
     padding: 0.75rem 1rem;
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
     color: var(--text-primary);
-    border-bottom: 1px solid var(--border-color, #f3f4f6);
+    border-bottom: 1px solid var(--border);
     vertical-align: top;
   }
 
   tbody tr:last-child td {
     border-bottom: 0;
+  }
+
+  tbody tr:hover {
+    background-color: var(--bg-subtle);
   }
 
   .num {
@@ -130,11 +149,12 @@
 }
 
 .section-title {
-  font-size: 0.85rem;
-  font-weight: 700;
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  font-weight: var(--weight-bold);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--text-secondary);
+  color: var(--text-muted);
   margin: 1.25rem 0 0.6rem;
 }
 
@@ -142,7 +162,8 @@
   padding: 2rem;
   text-align: center;
   color: var(--text-secondary);
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
 }
 
 .form-grid {
@@ -155,8 +176,9 @@
   gap: 0.35rem;
 
   label {
-    font-size: 0.78rem;
-    font-weight: 600;
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: var(--weight-semibold);
     color: var(--text-secondary);
   }
 
@@ -164,35 +186,41 @@
   textarea {
     width: 100%;
     padding: 0.6rem 0.7rem;
-    border: 1px solid var(--border-color, #e5e7eb);
-    border-radius: 0.375rem;
-    background: var(--bg-card, #fff);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
     color: var(--text-primary);
     font: inherit;
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
     resize: vertical;
+
+    &::placeholder {
+      color: var(--text-tertiary);
+    }
 
     &:focus {
       outline: none;
-      border-color: color(indigo-500);
-      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--focus-ring);
     }
   }
 }
 
 .btn {
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: var(--weight-semibold);
   padding: 0.5rem 1rem;
-  border-radius: 0.3rem;
+  border-radius: var(--radius-md);
   @include transition(all, 150ms);
 
   &.primary {
-    background-color: color(indigo-700);
-    color: color(white);
+    background-color: var(--button-primary-bg);
+    color: var(--text-on-brand);
 
     &:hover:not(:disabled) {
-      background-color: color(indigo-800);
+      background-color: var(--button-primary-bg-hover);
     }
 
     &:disabled {
@@ -203,11 +231,11 @@
 
   &.danger {
     background: transparent;
-    color: #b91c1c;
-    border: 1px solid #fecaca;
+    color: var(--danger-text);
+    border: 1px solid var(--danger-border);
 
     &:hover {
-      background: #fef2f2;
+      background: var(--danger-bg);
     }
   }
 }
@@ -215,22 +243,35 @@
 .badge {
   display: inline-block;
   padding: 2px 8px;
-  border-radius: 999px;
-  font-size: 0.7rem;
-  font-weight: 600;
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  font-weight: var(--weight-semibold);
 
   &.ok {
-    background: #dcfce7;
-    color: #166534;
+    background: var(--success-bg);
+    color: var(--success-text);
   }
 
   &.warn {
-    background: #fef3c7;
-    color: #92400e;
+    background: var(--warning-bg);
+    color: var(--warning-text);
   }
 
   &.neutral {
-    background: #e5e7eb;
-    color: #374151;
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
   }
+}
+
+.save-ok {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--success-text);
+}
+
+.save-error {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--danger-text);
 }
