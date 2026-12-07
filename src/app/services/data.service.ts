@@ -38,7 +38,7 @@ export class DataService {
     return this.authService.acceptInvitation(token, password);
   }
   logout(): void {
-    this.authService.logout();
+    void this.authService.logout();
   }
 
   // ==================== ORDERS ====================

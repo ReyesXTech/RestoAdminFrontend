@@ -22,11 +22,19 @@ export const errorInterceptorFn: HttpInterceptorFn = (
 ): Observable<HttpEvent<unknown>> => {
   const toastService = inject(ToastService);
   const router = inject(Router);
+  const isAuthCall = req.url.includes('/auth/');
 
-  return next(req).pipe(
-    retry({ count: 1, delay: 500 }),
+  // En los endpoints de auth el error lo maneja la propia pantalla (login,
+  // recuperación, invitación). Aquí no mostramos toast ni reintentamos.
+  const source = next(req);
+  const withRetry = isAuthCall ? source : source.pipe(retry({ count: 1, delay: 500 }));
 
+  return withRetry.pipe(
     catchError((error: HttpErrorResponse) => {
+      if (isAuthCall) {
+        return throwError(() => error);
+      }
+
       let userMessage = 'Ocurrió un error inesperado';
       const body = error.error;
 

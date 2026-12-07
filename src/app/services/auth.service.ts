@@ -5,6 +5,22 @@ import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { LoginCommand, LoginResponse, UserResponse } from '../models';
 
+interface MeResponse {
+  id: string;
+  fullName: string;
+  email?: string | null;
+  role: string;
+  tenantId: string;
+}
+
+/**
+ * Sesión con cookies httpOnly.
+ *
+ * El token NO se guarda en JavaScript: viaja en cookies que el navegador envía
+ * solas (withCredentials). Si el access caduca, se renueva con /auth/refresh.
+ * En localStorage solo queda el usuario (dato no sensible) para pintar la UI
+ * más rápido; el servidor siempre valida con /auth/me.
+ */
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private http = inject(HttpClient);
@@ -17,47 +33,74 @@ export class AuthService {
   private _currentUser = signal<UserResponse | null>(null);
   readonly currentUser = this._currentUser.asReadonly();
 
-  private _token = signal<string | null>(null);
-
   constructor() {
-    this.loadStoredAuth();
+    if (typeof window !== 'undefined') {
+      this.restoreSession();
+    }
   }
 
-  private loadStoredAuth(): void {
-    if (typeof window !== 'undefined') {
-      const token = localStorage.getItem('access_token');
-      const user = localStorage.getItem('user');
-      if (token && user) {
-        this._token.set(token);
-        this._currentUser.set(JSON.parse(user));
+  private restoreSession(): void {
+    const stored = localStorage.getItem('user');
+    if (stored) {
+      try {
+        this._currentUser.set(JSON.parse(stored));
         this._isLoggedIn.set(true);
+      } catch {
+        localStorage.removeItem('user');
       }
+    }
+    // Valida la cookie contra el servidor (y renueva si hace falta).
+    void this.validateSession();
+  }
+
+  private async validateSession(): Promise<void> {
+    try {
+      const me = await firstValueFrom(
+        this.http.get<MeResponse>(`${this.apiUrl}/auth/me`, { withCredentials: true }),
+      );
+      this.applyUser(me);
+    } catch {
+      const renewed = await this.refresh();
+      if (!renewed) this.clearAuth(false);
     }
   }
 
   async login(credentials: LoginCommand): Promise<boolean> {
     try {
       const response = await firstValueFrom(
-        this.http.post<LoginResponse>(`${this.apiUrl}/auth/login`, credentials),
+        this.http.post<LoginResponse>(`${this.apiUrl}/auth/login`, credentials, {
+          withCredentials: true,
+        }),
       );
-      this._token.set(response.token);
-      const user: UserResponse = {
-        id: response.userId,
-        fullName: response.fullName,
-        email: null,
-        phone: null,
-        role: response.role as any,
-        createdAtUtc: new Date().toISOString(),
-        lastLoginUtc: null,
-        isActive: true,
-      };
-      this._currentUser.set(user);
-      this._isLoggedIn.set(true);
-      this.persistAuth(response.token, user);
+      this.applyLogin(response);
       return true;
     } catch {
       return false;
     }
+  }
+
+  /** Renueva la sesión con el refresh token (cookie httpOnly). */
+  async refresh(): Promise<boolean> {
+    try {
+      const response = await firstValueFrom(
+        this.http.post<LoginResponse>(`${this.apiUrl}/auth/refresh`, {}, { withCredentials: true }),
+      );
+      this.applyLogin(response);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async logout(): Promise<void> {
+    try {
+      await firstValueFrom(
+        this.http.post(`${this.apiUrl}/auth/logout`, {}, { withCredentials: true }),
+      );
+    } catch {
+      // Aunque falle, cerramos la sesión local.
+    }
+    this.clearAuth(true);
   }
 
   async forgotPassword(email: string): Promise<boolean> {
@@ -93,36 +136,45 @@ export class AuthService {
     }
   }
 
-  logout(): void {
-    const token = this._token();
-    if (token) {
-      firstValueFrom(this.http.post(`${this.apiUrl}/auth/logout`, {})).finally(() =>
-        this.clearAuth(),
-      );
-    } else {
-      this.clearAuth();
-    }
+  private applyLogin(response: LoginResponse): void {
+    this.applyUser({
+      id: response.userId,
+      fullName: response.fullName,
+      email: response.email ?? null,
+      role: response.role,
+    });
   }
 
-  private clearAuth(): void {
-    this._token.set(null);
-    this._currentUser.set(null);
-    this._isLoggedIn.set(false);
-    if (typeof window !== 'undefined') {
-      localStorage.removeItem('access_token');
-      localStorage.removeItem('user');
-    }
-    this.router.navigate(['/login']);
-  }
+  private applyUser(u: { id: string; fullName: string; email?: string | null; role: string }): void {
+    const user: UserResponse = {
+      id: u.id,
+      fullName: u.fullName,
+      email: u.email ?? null,
+      phone: null,
+      role: u.role as never,
+      createdAtUtc: '',
+      lastLoginUtc: null,
+      isActive: true,
+    };
 
-  private persistAuth(token: string, user: UserResponse): void {
+    this._currentUser.set(user);
+    this._isLoggedIn.set(true);
+
     if (typeof window !== 'undefined') {
-      localStorage.setItem('access_token', token);
       localStorage.setItem('user', JSON.stringify(user));
     }
   }
 
-  getToken(): string | null {
-    return this._token();
+  private clearAuth(redirect: boolean): void {
+    this._currentUser.set(null);
+    this._isLoggedIn.set(false);
+
+    if (typeof window !== 'undefined') {
+      localStorage.removeItem('user');
+    }
+
+    if (redirect) {
+      this.router.navigate(['/login']);
+    }
   }
 }

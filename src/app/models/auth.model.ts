@@ -4,9 +4,13 @@ export interface LoginCommand {
   password: string;
 }
 
+/**
+ * Respuesta del login. El token ya NO viene en el cuerpo: viaja en cookies
+ * httpOnly que el navegador gestiona solo.
+ */
 export interface LoginResponse {
-  token: string;
+  userId: string;
   fullName: string;
   role: string;
-  userId: string;
+  email?: string | null;
 }
