@@ -364,6 +364,26 @@
         </div>
 
         <div class="form-group">
+          <label>Etiquetas (opcional)</label>
+          <input
+            [(ngModel)]="formTags"
+            name="tags"
+            type="text"
+            placeholder="Ej: picante, vegano, nuevo"
+          />
+        </div>
+
+        <div class="form-group">
+          <label>Alérgenos (opcional)</label>
+          <input
+            [(ngModel)]="formAllergens"
+            name="allergens"
+            type="text"
+            placeholder="Ej: gluten, lactosa, frutos secos"
+          />
+        </div>
+
+        <div class="form-group">
           <div class="grid-2">
             <div>
               <label>Categoría</label>

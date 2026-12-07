@@ -25,6 +25,13 @@ export interface OrderItemDto {
   subtotalCurrency: Currency;
 }
 
+export interface OrderStatusHistoryDto {
+  fromStatus: OrderStatus;
+  toStatus: OrderStatus;
+  note?: string | null;
+  changedAtLocalTime: string;
+}
+
 export interface OrderDetailResponse {
   id: string;
   customerId: string;
@@ -40,6 +47,9 @@ export interface OrderDetailResponse {
   desiredDeliveryTimeAtLocal: string;
   readyTimeAtLocal?: string | null;
   canceledTimeAtLocal?: string | null;
+  cancelReason?: string | null;
+  internalNote?: string | null;
+  statusHistory?: OrderStatusHistoryDto[];
 }
 
 // ------------------- Lista paginada de pedidos -------------------

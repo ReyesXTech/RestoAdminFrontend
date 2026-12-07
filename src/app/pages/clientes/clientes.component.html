@@ -1,0 +1,49 @@
+<div class="dashboard-page">
+  <div class="dashboard-header">
+    <div>
+      <h1>Clientes</h1>
+      <p class="subtitle">
+        Personas que ya te pidieron por WhatsApp. El historial de cada una está en Pedidos.
+      </p>
+    </div>
+    <button class="refresh-btn" (click)="refresh()">Actualizar</button>
+  </div>
+
+  <div class="table-card">
+    @if (customers().length === 0) {
+      <div class="empty">Todavía no hay clientes registrados.</div>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Dirección</th>
+            <th>Pedidos</th>
+            <th>Contacto</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (c of customers(); track c.id) {
+            <tr>
+              <td>{{ c.fullName }}</td>
+              <td class="num">{{ c.phone }}</td>
+              <td class="muted">{{ c.defaultAddress || '—' }}</td>
+              <td class="num">{{ c.orderCount }}</td>
+              <td>
+                <a
+                  class="wa-link"
+                  [href]="whatsappLink(c.phone)"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp
+                </a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</div>

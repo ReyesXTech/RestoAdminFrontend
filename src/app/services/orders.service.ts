@@ -256,6 +256,12 @@ export class OrdersService {
     );
   }
 
+  updateNote(orderId: string, note: string | null): Promise<void> {
+    return firstValueFrom(
+      this.http.patch<void>(`${this.apiUrl}/orders/${orderId}/note`, { note }),
+    );
+  }
+
   updateOrder(command: UpdateOrderCommand): Promise<void> {
     return firstValueFrom(this.http.put<void>(`${this.apiUrl}/orders/${command.orderId}`, command));
   }

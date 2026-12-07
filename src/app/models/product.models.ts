@@ -9,6 +9,8 @@ export interface CreateProductCommand {
   priceCurrency: Currency;
   category: ProductCategory;
   imageUrl?: string | null;
+  tags?: string | null;
+  allergens?: string | null;
 }
 
 // ------------------- Obtener producto por ID -------------------
@@ -22,6 +24,8 @@ export interface ProductResponse {
   category: ProductCategory;
   imageUrl?: string | null;
   isActive: boolean;
+  tags?: string | null;
+  allergens?: string | null;
 }
 
 // ------------------- Lista paginada / scroll -------------------
@@ -44,6 +48,8 @@ export interface UpdateProductCommand {
   category: ProductCategory;
   imageUrl?: string | null;
   isActive?: boolean | null;
+  tags?: string | null;
+  allergens?: string | null;
 }
 
 // ------------------- NUEVOS comandos -------------------

@@ -1,23 +1,58 @@
-import { Component, inject, input, output, signal } from '@angular/core';
+import { Component, effect, inject, input, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { OrderDetailResponse, OrderStatus } from '../../../models';
 import { TimeService } from '../../../services/time.service';
+import { OrdersService } from '../../../services/orders.service';
 
 @Component({
   selector: 'app-pending-ready-order-detail-modal',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './pending-ready-order-detail-modal.component.html',
   styleUrls: ['./pending-ready-order-detail-modal.component.scss'],
 })
 export class PendingReadyOrderDetailModalComponent {
   private timeService = inject(TimeService);
+  private ordersService = inject(OrdersService);
 
   order = input.required<OrderDetailResponse | null>();
   isUrgent = input<boolean>(false);
   close = output<void>();
 
   readonly OrderStatus = OrderStatus;
+
+  noteDraft = signal('');
+  noteSaved = signal(false);
+  noteError = signal(false);
+
+  constructor() {
+    effect(() => {
+      const current = this.order();
+      if (current) {
+        this.noteDraft.set(current.internalNote ?? '');
+      }
+    });
+  }
+
+  async saveNote(): Promise<void> {
+    const current = this.order();
+    if (!current) return;
+
+    this.noteError.set(false);
+
+    try {
+      await this.ordersService.updateNote(current.id, this.noteDraft().trim() || null);
+      this.noteSaved.set(true);
+      setTimeout(() => this.noteSaved.set(false), 2000);
+    } catch {
+      this.noteError.set(true);
+    }
+  }
+
+  statusLabel(status: OrderStatus): string {
+    return OrderStatus[status] ?? String(status);
+  }
 
   // Tooltip de dirección
   addressTooltipVisible = signal(false);

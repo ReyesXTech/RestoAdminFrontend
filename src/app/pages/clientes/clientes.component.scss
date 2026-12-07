@@ -1,0 +1,12 @@
+@import '../../styles/dashboard';
+
+.wa-link {
+  color: #16a34a;
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}

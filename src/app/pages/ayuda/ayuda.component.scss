@@ -1,0 +1,42 @@
+@import '../../styles/dashboard';
+
+.faq {
+  display: grid;
+  gap: 0.6rem;
+
+  details {
+    background-color: var(--bg-card, #fff);
+    border: 1px solid var(--border-color, #e5e7eb);
+    border-radius: 0.5rem;
+    padding: 0 1rem;
+
+    &[open] {
+      border-color: color(indigo-300);
+    }
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 0.9rem 0;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  p {
+    margin: 0 0 0.9rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+
+    a {
+      color: color(indigo-600);
+      font-weight: 600;
+    }
+  }
+}

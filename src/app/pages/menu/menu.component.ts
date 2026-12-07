@@ -85,6 +85,8 @@ export class MenuComponent implements OnInit, OnDestroy {
   formIsActive = true;
   formDescription = '';
   formDetailedDescription = '';
+  formTags = '';
+  formAllergens = '';
   formImageUrl = '';
 
   // Tipo de cambio
@@ -359,6 +361,8 @@ export class MenuComponent implements OnInit, OnDestroy {
     this.formIsActive = true;
     this.formDescription = '';
     this.formDetailedDescription = '';
+    this.formTags = '';
+    this.formAllergens = '';
     this.editingId = null;
     this.modalMode = 'add';
     this.showModal = true;
@@ -394,6 +398,8 @@ export class MenuComponent implements OnInit, OnDestroy {
       item.isActive === true || (item.isActive as any) === 'true' || (item.isActive as any) === 1;
     this.formDescription = item.description;
     this.formDetailedDescription = item.detailedDescription;
+    this.formTags = item.tags || '';
+    this.formAllergens = item.allergens || '';
     this.formImageUrl = item.imageUrl || '';
     this.selectedImageFile.set(null);
     this.imagePreviewUrl.set(null);
@@ -432,6 +438,8 @@ export class MenuComponent implements OnInit, OnDestroy {
       priceCurrency: this.formPriceCurrency,
       category: this.formCategory,
       imageUrl: this.formImageUrl || null,
+      tags: this.formTags.trim() || null,
+      allergens: this.formAllergens.trim() || null,
     };
 
     try {
@@ -472,6 +480,8 @@ export class MenuComponent implements OnInit, OnDestroy {
         category: item.category,
         imageUrl: item.imageUrl,
         isActive: newActiveState,
+        tags: item.tags,
+        allergens: item.allergens,
       });
     } catch (error) {
       // Revertir cambio
@@ -561,6 +571,8 @@ export class MenuComponent implements OnInit, OnDestroy {
       item.isActive === true || (item.isActive as any) === 'true' || (item.isActive as any) === 1;
     this.formDescription = item.description;
     this.formDetailedDescription = item.detailedDescription;
+    this.formTags = item.tags || '';
+    this.formAllergens = item.allergens || '';
     this.formImageUrl = item.imageUrl || '';
     this.editingId = null; // Es un producto nuevo
     this.modalMode = 'add';

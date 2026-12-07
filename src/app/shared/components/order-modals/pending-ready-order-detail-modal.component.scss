@@ -452,3 +452,98 @@
     0 0 0 1px #334155,
     var(--shadow-xl);
 }
+
+/* Nota interna */
+.note-input {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.4rem;
+  font: inherit;
+  font-size: 0.82rem;
+  resize: vertical;
+  color: #111827;
+  background: #fff;
+
+  &:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  }
+}
+
+.note-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.45rem;
+}
+
+.note-save {
+  background: #4f46e5;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.3rem;
+
+  &:hover {
+    background: #4338ca;
+  }
+}
+
+.note-ok {
+  font-size: 0.75rem;
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.note-error {
+  font-size: 0.75rem;
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+/* Historial */
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.timeline-item {
+  display: flex;
+  gap: 0.55rem;
+}
+
+.timeline-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 0.35rem;
+  border-radius: 50%;
+  background: #6366f1;
+  flex-shrink: 0;
+}
+
+.timeline-content {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.timeline-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+.timeline-note {
+  font-size: 0.75rem;
+  color: #4b5563;
+}
+
+.timeline-time {
+  font-size: 0.7rem;
+  color: #9ca3af;
+}

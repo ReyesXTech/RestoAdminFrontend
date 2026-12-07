@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { LoginCommand, LoginResponse, UserResponse } from '../models';
+import { LoginCommand, LoginResponse, SessionInfo, UserResponse } from '../models';
 
 interface MeResponse {
   id: string;
@@ -130,6 +130,23 @@ export class AuthService {
     try {
       await firstValueFrom(
         this.http.post(`${this.apiUrl}/auth/accept-invitation`, { token, password }),
+      );
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  getSessions(): Promise<SessionInfo[]> {
+    return firstValueFrom(
+      this.http.get<SessionInfo[]>(`${this.apiUrl}/auth/sessions`, { withCredentials: true }),
+    );
+  }
+
+  async revokeSession(id: string): Promise<boolean> {
+    try {
+      await firstValueFrom(
+        this.http.delete(`${this.apiUrl}/auth/sessions/${id}`, { withCredentials: true }),
       );
       return true;
     } catch {

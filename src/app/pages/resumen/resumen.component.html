@@ -1,0 +1,102 @@
+<div class="dashboard-page">
+  <div class="dashboard-header">
+    <div>
+      <h1>Resumen</h1>
+      <p class="subtitle">Ventas de los últimos 7 días. Solo cuentan como venta los pedidos listos.</p>
+    </div>
+    <button class="refresh-btn" (click)="refresh()" [disabled]="loading()">
+      {{ loading() ? 'Cargando…' : 'Actualizar' }}
+    </button>
+  </div>
+
+  @if (loading() && !summary()) {
+    <div class="table-card"><div class="empty">Cargando resumen…</div></div>
+  } @else if (summary(); as s) {
+    <div class="card-grid">
+      <div class="stat-card">
+        <span class="stat-label">Pedidos</span>
+        <span class="stat-value">{{ s.totalOrders }}</span>
+        <span class="stat-hint">{{ s.readyOrders }} listos · {{ s.pendingOrders }} pendientes</span>
+      </div>
+
+      @for (r of s.revenueByCurrency; track r.currency) {
+        <div class="stat-card">
+          <span class="stat-label">Ventas ({{ r.currency }})</span>
+          <span class="stat-value">{{ r.amount | number: '1.0-2' }}</span>
+          <span class="stat-hint">{{ r.orders }} pedidos listos</span>
+        </div>
+      }
+
+      @for (a of s.averageTicketByCurrency; track a.currency) {
+        <div class="stat-card">
+          <span class="stat-label">Ticket promedio ({{ a.currency }})</span>
+          <span class="stat-value">{{ a.amount | number: '1.0-2' }}</span>
+          <span class="stat-hint">por pedido listo</span>
+        </div>
+      }
+
+      <div class="stat-card">
+        <span class="stat-label">Cancelados</span>
+        <span class="stat-value">{{ s.cancelledOrders }}</span>
+        <span class="stat-hint">en los últimos 7 días</span>
+      </div>
+    </div>
+
+    <h2 class="section-title">Productos más vendidos</h2>
+    <div class="table-card">
+      @if (s.topProducts.length === 0) {
+        <div class="empty">Todavía no hay ventas registradas.</div>
+      } @else {
+        <table>
+          <thead>
+            <tr>
+              <th>Producto</th>
+              <th>Cantidad</th>
+              <th>Importe</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (p of s.topProducts; track p.productName) {
+              <tr>
+                <td>{{ p.productName }}</td>
+                <td class="num">{{ p.quantity }}</td>
+                <td class="num">{{ p.amount | number: '1.0-2' }} {{ p.currency }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+
+    <h2 class="section-title">Horas con más pedidos</h2>
+    <div class="table-card">
+      @if (s.peakHours.length === 0) {
+        <div class="empty">Todavía no hay pedidos.</div>
+      } @else {
+        <table>
+          <thead>
+            <tr>
+              <th>Hora</th>
+              <th>Pedidos</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (h of s.peakHours; track h.hour) {
+              <tr>
+                <td class="num">{{ hourLabel(h.hour) }}</td>
+                <td class="num">{{ h.orders }}</td>
+                <td style="width: 60%">
+                  <span
+                    class="bar"
+                    [style.width.%]="(h.orders / maxHourOrders()) * 100"
+                  ></span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+  }
+</div>

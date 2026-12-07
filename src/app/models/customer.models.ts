@@ -15,7 +15,7 @@ export interface CustomerDto {
   fullName: string;
   phone: string;
   defaultAddress: string; // dirección formateada
-  orderCount: Int16Array;
+  orderCount: number;
 }
 
 // Queries (normalmente vacías o con parámetros)

@@ -1,0 +1,92 @@
+<div class="dashboard-page">
+  <div class="dashboard-header">
+    <div>
+      <h1>Configuración</h1>
+      <p class="subtitle">Lo que el bot usa para responder y las sesiones abiertas de tu cuenta.</p>
+    </div>
+  </div>
+
+  @if (loading() && !settings()) {
+    <div class="table-card"><div class="empty">Cargando configuración…</div></div>
+  } @else {
+    <div class="table-card" style="padding: 1.25rem">
+      <h2 class="section-title" style="margin-top: 0">Pagos y entrega</h2>
+
+      <div class="form-grid">
+        <div class="form-row">
+          <label for="payment">Instrucciones de pago</label>
+          <textarea
+            id="payment"
+            rows="4"
+            [(ngModel)]="formPayment"
+            placeholder="Ej: Transferencia a la tarjeta 9224... Enviar comprobante por WhatsApp."
+          ></textarea>
+        </div>
+
+        <div class="form-row" style="max-width: 280px">
+          <label for="delivery">Tiempo de entrega (minutos)</label>
+          <input
+            id="delivery"
+            type="number"
+            min="0"
+            max="240"
+            [(ngModel)]="formDelivery"
+            placeholder="45"
+          />
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 0.75rem">
+          <button class="btn primary" (click)="save()" [disabled]="saving()">
+            {{ saving() ? 'Guardando…' : 'Guardar configuración' }}
+          </button>
+          @if (saved()) {
+            <span class="save-ok">Configuración guardada</span>
+          }
+          @if (saveError()) {
+            <span class="save-error">No se pudo guardar</span>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  <h2 class="section-title">Sesiones abiertas</h2>
+  <div class="table-card">
+    @if (sessions().length === 0) {
+      <div class="empty">No hay sesiones activas.</div>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Inicio</th>
+            <th>Vence</th>
+            <th>IP</th>
+            <th>Estado</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (s of sessions(); track s.id) {
+            <tr>
+              <td class="num">{{ formatDate(s.createdAtUtc) }}</td>
+              <td class="num">{{ formatDate(s.expiresAtUtc) }}</td>
+              <td class="muted">{{ s.createdByIp || '—' }}</td>
+              <td>
+                @if (s.isCurrent) {
+                  <span class="badge ok">Esta sesión</span>
+                } @else {
+                  <span class="badge neutral">Activa</span>
+                }
+              </td>
+              <td>
+                @if (!s.isCurrent) {
+                  <button class="btn danger" (click)="revoke(s)">Cerrar</button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</div>

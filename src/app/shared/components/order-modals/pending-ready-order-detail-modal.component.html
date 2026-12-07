@@ -95,6 +95,49 @@
           <span class="total-amount">{{ order()!.totalAmount | currency }}</span>
         </div>
 
+        <!-- Nota interna -->
+        <div class="info-section">
+          <h3 class="section-title">Nota interna</h3>
+          <textarea
+            class="note-input"
+            rows="2"
+            [(ngModel)]="noteDraft"
+            placeholder="Solo la ve el equipo (ej. cliente pide sin picante)"
+          ></textarea>
+          <div class="note-actions">
+            <button type="button" class="note-save" (click)="saveNote()">Guardar nota</button>
+            @if (noteSaved()) {
+              <span class="note-ok">Guardada</span>
+            }
+            @if (noteError()) {
+              <span class="note-error">No se pudo guardar</span>
+            }
+          </div>
+        </div>
+
+        <!-- Historial de estados -->
+        @if (order()!.statusHistory?.length) {
+          <div class="info-section">
+            <h3 class="section-title">Historial</h3>
+            <ul class="timeline">
+              @for (event of order()!.statusHistory; track $index) {
+                <li class="timeline-item">
+                  <span class="timeline-dot"></span>
+                  <div class="timeline-content">
+                    <span class="timeline-title">
+                      {{ statusLabel(event.fromStatus) }} → {{ statusLabel(event.toStatus) }}
+                    </span>
+                    @if (event.note) {
+                      <span class="timeline-note">{{ event.note }}</span>
+                    }
+                    <span class="timeline-time">{{ formatTime(event.changedAtLocalTime) }}</span>
+                  </div>
+                </li>
+              }
+            </ul>
+          </div>
+        }
+
         <!-- Actions -->
         <a [href]="getWhatsAppLink(order()!)" target="_blank" class="whatsapp-button">
           <svg class="whatsapp-icon" viewBox="0 0 24 24" fill="currentColor">

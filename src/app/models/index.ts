@@ -5,6 +5,7 @@ export * from './common.models';
 export * from './audit.models';
 export * from './auth.model';
 export * from './customer.models';
+export * from './dashboard.models';
 export * from './exchange-rate.models';
 export * from './order.models';
 export * from './product.models';
