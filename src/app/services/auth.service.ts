@@ -11,6 +11,7 @@ interface MeResponse {
   email?: string | null;
   role: string;
   tenantId: string;
+  isPlatformOwner?: boolean;
 }
 
 /**
@@ -142,10 +143,17 @@ export class AuthService {
       fullName: response.fullName,
       email: response.email ?? null,
       role: response.role,
+      isPlatformOwner: response.isPlatformOwner ?? false,
     });
   }
 
-  private applyUser(u: { id: string; fullName: string; email?: string | null; role: string }): void {
+  private applyUser(u: {
+    id: string;
+    fullName: string;
+    email?: string | null;
+    role: string;
+    isPlatformOwner?: boolean;
+  }): void {
     const user: UserResponse = {
       id: u.id,
       fullName: u.fullName,
@@ -155,6 +163,7 @@ export class AuthService {
       createdAtUtc: '',
       lastLoginUtc: null,
       isActive: true,
+      isPlatformOwner: u.isPlatformOwner ?? false,
     };
 
     this._currentUser.set(user);

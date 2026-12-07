@@ -8,6 +8,7 @@ export * from './customer.models';
 export * from './exchange-rate.models';
 export * from './order.models';
 export * from './product.models';
+export * from './tenant-request.models';
 export * from './user.models';
 
 // Re-exportar Order como alias de OrderDetailResponse para comodidad

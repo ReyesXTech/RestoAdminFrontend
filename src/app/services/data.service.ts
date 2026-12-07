@@ -7,6 +7,7 @@ import { ExchangeService } from './exchange.service';
 import { CustomersService } from './customers.service';
 import { ImagesService } from './images.service';
 import { AuditService } from './audit.service';
+import { TenantRequestsService } from './tenant-requests.service';
 import { ProductCategory, ProductResponse, Currency } from '../models';
 
 @Injectable({ providedIn: 'root' })
@@ -19,6 +20,7 @@ export class DataService {
   private customersService = inject(CustomersService);
   private imagesService = inject(ImagesService);
   private auditService = inject(AuditService);
+  private tenantRequestsService = inject(TenantRequestsService);
 
   // ==================== AUTH ====================
   readonly isLoggedIn = this.authService.isLoggedIn;
@@ -48,6 +50,19 @@ export class DataService {
   readonly auditLoading = this.auditService.loading;
   loadAuditLog(): void {
     this.auditService.load();
+  }
+
+  // ==================== SOLICITUDES DE ALTA ====================
+  readonly tenantRequests = this.tenantRequestsService.requests;
+  readonly tenantRequestsLoading = this.tenantRequestsService.loading;
+  loadTenantRequests(): void {
+    this.tenantRequestsService.load();
+  }
+  approveTenantRequest(id: string): Promise<boolean> {
+    return this.tenantRequestsService.approve(id);
+  }
+  rejectTenantRequest(id: string, reason: string): Promise<boolean> {
+    return this.tenantRequestsService.reject(id, reason);
   }
 
   // ==================== ORDERS ====================

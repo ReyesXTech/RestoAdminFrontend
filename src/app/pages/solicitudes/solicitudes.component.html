@@ -1,0 +1,69 @@
+<div class="solicitudes-container">
+  <div class="solicitudes-header">
+    <div>
+      <h1>Solicitudes de alta</h1>
+      <p class="subtitle">
+        Restaurantes que pidieron acceso desde la web. Al aprobar se crea el restaurante y se
+        invita a su administrador.
+      </p>
+    </div>
+    <button class="refresh-btn" (click)="refresh()" [disabled]="loading()">
+      {{ loading() ? 'Cargando…' : 'Actualizar' }}
+    </button>
+  </div>
+
+  <div class="table-card">
+    @if (loading()) {
+      <div class="empty">Cargando solicitudes…</div>
+    } @else if (requests().length === 0) {
+      <div class="empty">No hay solicitudes todavía.</div>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Restaurante</th>
+            <th>Contacto</th>
+            <th>Mensaje</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (request of requests(); track request.id) {
+            <tr>
+              <td class="date">{{ request.createdAtUtc | date: 'dd/MM/yyyy HH:mm' }}</td>
+              <td class="restaurant">{{ request.restaurantName }}</td>
+              <td>
+                <strong>{{ request.contactName }}</strong>
+                <span class="contact-line">{{ request.email }}</span>
+                <span class="contact-line">{{ request.phone }}</span>
+              </td>
+              <td class="message">{{ request.message || '—' }}</td>
+              <td>
+                <span
+                  class="badge"
+                  [class.pending]="request.status === 'Pending'"
+                  [class.approved]="request.status === 'Approved'"
+                  [class.rejected]="request.status === 'Rejected'"
+                >
+                  {{ statusLabel(request.status) }}
+                </span>
+              </td>
+              <td>
+                @if (request.status === 'Pending') {
+                  <div class="actions">
+                    <button class="btn approve" (click)="approve(request)">Aprobar</button>
+                    <button class="btn reject" (click)="reject(request)">Rechazar</button>
+                  </div>
+                } @else {
+                  <span class="muted">—</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</div>

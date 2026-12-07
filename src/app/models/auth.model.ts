@@ -13,4 +13,5 @@ export interface LoginResponse {
   fullName: string;
   role: string;
   email?: string | null;
+  isPlatformOwner?: boolean;
 }

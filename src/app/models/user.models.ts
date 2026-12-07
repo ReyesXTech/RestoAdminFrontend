@@ -28,6 +28,8 @@ export interface UserResponse {
   phone?: string | null;
   role: UserRole; // antes string → ahora enum
   photoUrl?: string | null;
+  /** Solo el dueño de la plataforma ve solicitudes de alta. */
+  isPlatformOwner?: boolean;
   createdAtUtc: string;
   lastLoginUtc?: string | null;
   isActive: boolean;
