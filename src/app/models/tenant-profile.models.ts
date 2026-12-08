@@ -45,3 +45,10 @@ export interface DayHours {
   open: string;
   close: string;
 }
+
+export interface DeliveryZone {
+  place: string;
+  fee: number | null;
+  etaMinutes: number | null;
+  minimumOrder: number | null;
+}

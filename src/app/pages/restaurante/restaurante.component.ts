@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { TenantProfileService } from '../../services/tenant-profile.service';
 import { TenantSettingsService } from '../../services/tenant-settings.service';
-import { DayHours, TenantProfile, UpdateTenantProfileRequest } from '../../models';
+import { DayHours, DeliveryZone, TenantProfile, UpdateTenantProfileRequest } from '../../models';
 
 interface ProfileForm {
   name: string;
@@ -28,10 +28,7 @@ interface ProfileForm {
   logoUrl: string;
   coverUrl: string;
   paymentInstructions: string;
-  deliveryEstimateMinutes: number | null;
-  deliveryFee: number | null;
-  minimumOrder: number | null;
-  deliveryZones: string;
+  zones: DeliveryZone[];
   courierEnabled: boolean;
 }
 
@@ -78,10 +75,7 @@ function emptyForm(): ProfileForm {
     logoUrl: '',
     coverUrl: '',
     paymentInstructions: '',
-    deliveryEstimateMinutes: null,
-    deliveryFee: null,
-    minimumOrder: null,
-    deliveryZones: '',
+    zones: [],
     courierEnabled: false,
   };
 }
@@ -146,10 +140,7 @@ export class RestauranteComponent implements OnInit {
       logoUrl: profile.logoUrl ?? '',
       coverUrl: profile.coverUrl ?? '',
       paymentInstructions: profile.paymentInstructions ?? '',
-      deliveryEstimateMinutes: profile.deliveryEstimateMinutes ?? null,
-      deliveryFee: profile.deliveryFee ?? null,
-      minimumOrder: profile.minimumOrder ?? null,
-      deliveryZones: profile.deliveryZones ?? '',
+      zones: this.parseZones(profile.deliveryZones),
       courierEnabled: profile.courierEnabled,
     };
 
@@ -183,6 +174,30 @@ export class RestauranteComponent implements OnInit {
       return;
     }
 
+    const zones = this.form.zones.map((zone) => ({
+      place: zone.place.trim(),
+      fee: this.numberOrNull(zone.fee),
+      etaMinutes: this.numberOrNull(zone.etaMinutes),
+      minimumOrder: this.numberOrNull(zone.minimumOrder),
+    }));
+
+    if (zones.some((zone) => !zone.place)) {
+      this.error.set('Cada zona de entrega necesita un lugar.');
+      return;
+    }
+    if (zones.some((zone) => zone.fee === null || zone.fee < 0)) {
+      this.error.set('Cada zona de entrega necesita un costo de envío válido.');
+      return;
+    }
+    if (zones.some((zone) => zone.etaMinutes !== null && (zone.etaMinutes < 0 || zone.etaMinutes > 240))) {
+      this.error.set('El tiempo de entrega de cada zona debe estar entre 0 y 240 minutos.');
+      return;
+    }
+    if (zones.some((zone) => zone.minimumOrder !== null && zone.minimumOrder < 0)) {
+      this.error.set('El pedido mínimo de cada zona no puede ser negativo.');
+      return;
+    }
+
     const payload: UpdateTenantProfileRequest = {
       name: this.form.name.trim(),
       description: this.clean(this.form.description),
@@ -205,10 +220,10 @@ export class RestauranteComponent implements OnInit {
       logoUrl: this.clean(this.form.logoUrl),
       coverUrl: this.clean(this.form.coverUrl),
       paymentInstructions: this.clean(this.form.paymentInstructions),
-      deliveryEstimateMinutes: this.numberOrNull(this.form.deliveryEstimateMinutes),
-      deliveryFee: this.numberOrNull(this.form.deliveryFee),
-      minimumOrder: this.numberOrNull(this.form.minimumOrder),
-      deliveryZones: this.clean(this.form.deliveryZones),
+      deliveryEstimateMinutes: null,
+      deliveryFee: null,
+      minimumOrder: null,
+      deliveryZones: zones.length ? JSON.stringify(zones) : null,
       courierEnabled: this.form.courierEnabled,
       openingHoursJson: JSON.stringify(
         this.hours.map((hour) => ({
@@ -274,6 +289,38 @@ export class RestauranteComponent implements OnInit {
     if (latitude === null || longitude === null) return null;
 
     return `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=17/${latitude}/${longitude}`;
+  }
+
+  addZone(): void {
+    this.form.zones.push({ place: '', fee: null, etaMinutes: null, minimumOrder: null });
+  }
+
+  removeZone(index: number): void {
+    this.form.zones.splice(index, 1);
+  }
+
+  private parseZones(json: string | null | undefined): DeliveryZone[] {
+    if (!json) return [];
+
+    try {
+      const parsed = JSON.parse(json) as Array<{
+        place?: string;
+        fee?: number;
+        etaMinutes?: number | null;
+        minimumOrder?: number | null;
+      }>;
+
+      if (!Array.isArray(parsed)) return [];
+
+      return parsed.map((zone) => ({
+        place: zone.place ?? '',
+        fee: typeof zone.fee === 'number' ? zone.fee : null,
+        etaMinutes: typeof zone.etaMinutes === 'number' ? zone.etaMinutes : null,
+        minimumOrder: typeof zone.minimumOrder === 'number' ? zone.minimumOrder : null,
+      }));
+    } catch {
+      return [];
+    }
   }
 
   private parseHours(json: string | null | undefined): DayHours[] {

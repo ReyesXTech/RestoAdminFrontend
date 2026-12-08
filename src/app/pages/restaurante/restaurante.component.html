@@ -282,35 +282,69 @@
     <section class="profile-card">
       <header class="card-head">
         <div>
-          <h2>Servicio y pagos</h2>
+          <h2>Servicio, zonas y pagos</h2>
           <p>Condiciones que el bot explica al confirmar el pedido.</p>
         </div>
       </header>
 
-      <div class="grid-3">
-        <div class="form-row">
-          <label for="eta">Tiempo de entrega (min)</label>
-          <input id="eta" type="number" min="0" max="240" [(ngModel)]="form.deliveryEstimateMinutes" placeholder="45" />
-        </div>
-        <div class="form-row">
-          <label for="deliveryFee">Costo de envío</label>
-          <input id="deliveryFee" type="number" min="0" step="0.01" [(ngModel)]="form.deliveryFee" placeholder="0" />
-        </div>
-        <div class="form-row">
-          <label for="minimumOrder">Pedido mínimo</label>
-          <input id="minimumOrder" type="number" min="0" step="0.01" [(ngModel)]="form.minimumOrder" placeholder="0" />
-        </div>
-      </div>
+      <h3 class="service-subtitle">Zonas de entrega</h3>
+      <p class="hint">Lugar y costo de envío obligatorios. Tiempo y pedido mínimo son opcionales.</p>
 
-      <div class="form-row">
-        <label for="deliveryZones">Zonas de reparto</label>
-        <input
-          id="deliveryZones"
-          [(ngModel)]="form.deliveryZones"
-          maxlength="1000"
-          placeholder="Vedado, Plaza, Centro…"
-        />
-      </div>
+      @if (form.zones.length > 0) {
+        <div class="zone-head">
+          <span>Lugar / zona *</span>
+          <span>Costo *</span>
+          <span>Tiempo (min)</span>
+          <span>Mínimo</span>
+          <span></span>
+        </div>
+        @for (zone of form.zones; track $index) {
+          <div class="zone-row">
+            <input
+              [(ngModel)]="zone.place"
+              maxlength="120"
+              placeholder="Vedado"
+              aria-label="Lugar de la zona"
+            />
+            <input
+              type="number"
+              min="0"
+              step="0.01"
+              [(ngModel)]="zone.fee"
+              placeholder="150"
+              aria-label="Costo de envío"
+            />
+            <input
+              type="number"
+              min="0"
+              max="240"
+              [(ngModel)]="zone.etaMinutes"
+              placeholder="30"
+              aria-label="Tiempo estimado"
+            />
+            <input
+              type="number"
+              min="0"
+              step="0.01"
+              [(ngModel)]="zone.minimumOrder"
+              placeholder="500"
+              aria-label="Pedido mínimo"
+            />
+            <button
+              class="zone-remove"
+              type="button"
+              (click)="removeZone($index)"
+              aria-label="Eliminar zona"
+            >
+              ✕
+            </button>
+          </div>
+        }
+      } @else {
+        <p class="zone-empty">Aún no hay zonas. Agrega una si haces delivery.</p>
+      }
+
+      <button class="btn ghost add-zone" type="button" (click)="addZone()">+ Agregar zona</button>
 
       <div class="form-row">
         <label for="paymentInstructions">Instrucciones de pago</label>
