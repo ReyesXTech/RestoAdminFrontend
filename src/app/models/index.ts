@@ -9,6 +9,7 @@ export * from './dashboard.models';
 export * from './exchange-rate.models';
 export * from './order.models';
 export * from './product.models';
+export * from './tenant-profile.models';
 export * from './tenant-request.models';
 export * from './user.models';
 

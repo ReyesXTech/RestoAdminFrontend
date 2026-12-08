@@ -34,6 +34,8 @@ export class LayoutComponent implements OnInit {
     return days >= 0 && days <= 7 ? days : null;
   });
 
+  readonly tenantName = computed(() => this.tenantSettings.settings()?.name?.trim() || 'RestoAdmin');
+
   readonly pageTitles: Record<string, string> = {
     '/pedidos': 'Pedidos',
     '/productos': 'Productos',
@@ -42,6 +44,7 @@ export class LayoutComponent implements OnInit {
     '/historial': 'Historial',
     '/resumen': 'Resumen',
     '/clientes': 'Clientes',
+    '/restaurante': 'Mi restaurante',
     '/ayuda': 'Ayuda',
     '/estilo': 'Guía de estilo',
   };
@@ -49,7 +52,7 @@ export class LayoutComponent implements OnInit {
   readonly UserRole = UserRole;
 
   get pageTitle(): string {
-    return this.pageTitles[this.router.url] ?? 'Rey Sushi';
+    return this.pageTitles[this.router.url] ?? this.tenantName();
   }
 
   logout(): void {

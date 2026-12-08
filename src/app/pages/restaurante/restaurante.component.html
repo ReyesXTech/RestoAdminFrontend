@@ -1,0 +1,347 @@
+<div class="dashboard-page profile-page">
+  <div class="dashboard-header">
+    <div>
+      <h1>Mi restaurante</h1>
+      <p class="subtitle">
+        Estos datos son los que el bot usa para responder: qué es el restaurante, dónde está,
+        cuándo abre y cómo se paga.
+      </p>
+    </div>
+    <div class="header-actions">
+      @if (profile(); as p) {
+        <span class="complete-pill" [class.ok]="p.isComplete">
+          {{ p.isComplete ? 'Perfil completo' : 'Perfil incompleto' }}
+        </span>
+      }
+      <button
+        class="btn primary"
+        type="button"
+        (click)="save()"
+        [disabled]="saving() || loading()"
+      >
+        {{ saving() ? 'Guardando…' : 'Guardar cambios' }}
+      </button>
+    </div>
+  </div>
+
+  @if (error()) {
+    <div class="profile-alert">{{ error() }}</div>
+  }
+  @if (saved()) {
+    <div class="profile-alert ok">Perfil guardado. El bot ya puede usar estos datos.</div>
+  }
+
+  @if (loading()) {
+    <div class="profile-card loading-card">Cargando perfil…</div>
+  } @else {
+    @if (profile(); as p) {
+      <div class="profile-completeness" [class.ok]="p.isComplete">
+        <div>
+          <strong>{{ p.isComplete ? 'Listo para que el bot lo use' : 'Aún faltan datos' }}</strong>
+          <span>
+            {{
+              p.isComplete
+                ? 'El bot puede responder con la información de esta pantalla.'
+                : 'Completa: ' + p.missingFields.join(', ') + '.'
+            }}
+          </span>
+        </div>
+        <span class="completeness-value">
+          {{ p.isComplete ? 'Completo' : p.missingFields.length + ' pendientes' }}
+        </span>
+      </div>
+    }
+
+    <section class="profile-card">
+      <header class="card-head">
+        <div>
+          <h2>Identidad</h2>
+          <p>Lo primero que el bot dice de ti.</p>
+        </div>
+      </header>
+
+      <div class="grid-2">
+        <div class="form-row">
+          <label for="name">Nombre del negocio *</label>
+          <input id="name" [(ngModel)]="form.name" maxlength="200" placeholder="Rei Sushi" />
+        </div>
+        <div class="form-row">
+          <label for="cuisine">Tipo de cocina</label>
+          <input
+            id="cuisine"
+            [(ngModel)]="form.cuisine"
+            maxlength="100"
+            placeholder="Japonesa, cubana, pizzas…"
+          />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="description">Descripción</label>
+        <textarea
+          id="description"
+          rows="3"
+          [(ngModel)]="form.description"
+          maxlength="1000"
+          placeholder="Qué te hace diferente, qué preparan, para quién…"
+        ></textarea>
+        <span class="hint">La usa el bot para presentar el restaurante.</span>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-row">
+          <label for="priceRange">Rango de precios</label>
+          <input id="priceRange" [(ngModel)]="form.priceRange" maxlength="20" placeholder="$$ · 300–900 CUP" />
+        </div>
+        <div class="form-row">
+          <label for="logoUrl">Logo (URL pública)</label>
+          <input id="logoUrl" [(ngModel)]="form.logoUrl" maxlength="500" placeholder="https://…/logo.png" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="coverUrl">Portada (URL pública)</label>
+        <input id="coverUrl" [(ngModel)]="form.coverUrl" maxlength="500" placeholder="https://…/portada.jpg" />
+      </div>
+
+      @if (form.logoUrl || form.coverUrl) {
+        <div class="photo-grid">
+          @if (form.logoUrl) {
+            <div class="photo-preview">
+              <span>Logo</span>
+              <img [src]="form.logoUrl" alt="Logo del restaurante" />
+            </div>
+          }
+          @if (form.coverUrl) {
+            <div class="photo-preview">
+              <span>Portada</span>
+              <img [src]="form.coverUrl" alt="Portada del restaurante" />
+            </div>
+          }
+        </div>
+      }
+
+      <p class="hint">Pega la URL pública de la imagen. La subida de archivos queda para la siguiente iteración.</p>
+    </section>
+
+    <section class="profile-card">
+      <header class="card-head">
+        <div>
+          <h2>Ubicación</h2>
+          <p>Para que el cliente sepa dónde están y el bot pueda enviar el mapa.</p>
+        </div>
+      </header>
+
+      <div class="grid-2">
+        <div class="form-row">
+          <label for="addressStreet">Calle y número</label>
+          <input id="addressStreet" [(ngModel)]="form.addressStreet" maxlength="200" placeholder="Calle 23 #123" />
+        </div>
+        <div class="form-row">
+          <label for="addressMunicipality">Municipio</label>
+          <input id="addressMunicipality" [(ngModel)]="form.addressMunicipality" maxlength="100" placeholder="Plaza" />
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="form-row">
+          <label for="addressCity">Ciudad / provincia</label>
+          <input id="addressCity" [(ngModel)]="form.addressCity" maxlength="100" placeholder="La Habana" />
+        </div>
+        <div class="form-row">
+          <label for="addressCountry">País</label>
+          <input id="addressCountry" [(ngModel)]="form.addressCountry" maxlength="100" placeholder="Cuba" />
+        </div>
+        <div class="form-row">
+          <label for="postalCode">Código postal</label>
+          <input id="postalCode" [(ngModel)]="form.postalCode" maxlength="20" placeholder="10400" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="addressReference">Referencia</label>
+        <input
+          id="addressReference"
+          [(ngModel)]="form.addressReference"
+          maxlength="500"
+          placeholder="Frente al parque, edificio azul…"
+        />
+      </div>
+
+      <div class="grid-3">
+        <div class="form-row">
+          <label for="latitude">Latitud</label>
+          <input
+            id="latitude"
+            type="number"
+            step="0.000001"
+            [(ngModel)]="form.latitude"
+            (change)="updateMap()"
+            placeholder="23.1136"
+          />
+        </div>
+        <div class="form-row">
+          <label for="longitude">Longitud</label>
+          <input
+            id="longitude"
+            type="number"
+            step="0.000001"
+            [(ngModel)]="form.longitude"
+            (change)="updateMap()"
+            placeholder="-82.3666"
+          />
+        </div>
+        <div class="form-row map-actions">
+          <label>&nbsp;</label>
+          <button class="btn ghost" type="button" (click)="useMyLocation()">Usar mi ubicación</button>
+        </div>
+      </div>
+
+      @if (mapLink; as link) {
+        <a class="map-link" [href]="link" target="_blank" rel="noopener noreferrer">
+          Abrir en OpenStreetMap ↗
+        </a>
+      }
+
+      <div class="map-box">
+        @if (mapPreview(); as preview) {
+          <iframe
+            class="map-frame"
+            [src]="preview"
+            title="Mapa del restaurante"
+            loading="lazy"
+          ></iframe>
+        } @else {
+          <div class="map-empty">
+            Escribe latitud y longitud (o usa tu ubicación) para previsualizar el mapa.
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="profile-card">
+      <header class="card-head">
+        <div>
+          <h2>Contacto y redes</h2>
+          <p>Datos públicos para que el cliente pueda ubicarte o escribirte.</p>
+        </div>
+      </header>
+
+      <div class="grid-2">
+        <div class="form-row">
+          <label for="publicPhone">Teléfono público</label>
+          <input id="publicPhone" [(ngModel)]="form.publicPhone" maxlength="30" placeholder="+53 5 550 0100" />
+        </div>
+        <div class="form-row">
+          <label for="whatsApp">WhatsApp de contacto</label>
+          <input id="whatsApp" [(ngModel)]="form.whatsApp" maxlength="30" placeholder="+53 5 550 0100" />
+        </div>
+        <div class="form-row">
+          <label for="publicEmail">Email público</label>
+          <input id="publicEmail" type="email" [(ngModel)]="form.publicEmail" maxlength="200" placeholder="hola@restaurante.com" />
+        </div>
+        <div class="form-row">
+          <label for="website">Sitio web</label>
+          <input id="website" [(ngModel)]="form.website" maxlength="300" placeholder="https://…" />
+        </div>
+        <div class="form-row">
+          <label for="instagram">Instagram</label>
+          <input id="instagram" [(ngModel)]="form.instagram" maxlength="200" placeholder="https://instagram.com/…" />
+        </div>
+        <div class="form-row">
+          <label for="facebook">Facebook</label>
+          <input id="facebook" [(ngModel)]="form.facebook" maxlength="200" placeholder="https://facebook.com/…" />
+        </div>
+      </div>
+    </section>
+
+    <section class="profile-card">
+      <header class="card-head">
+        <div>
+          <h2>Horario</h2>
+          <p>El bot lo usa para decir si están abiertos y hasta qué hora toman pedidos.</p>
+        </div>
+      </header>
+
+      <div class="hours-list">
+        @for (hour of hours; track hour.day) {
+          <div class="hours-row">
+            <span class="day">{{ hour.label }}</span>
+            <label class="closed">
+              <input type="checkbox" [(ngModel)]="hour.closed" />
+              Cerrado
+            </label>
+            <input type="time" [(ngModel)]="hour.open" [disabled]="hour.closed" aria-label="Hora de apertura" />
+            <span class="dash">—</span>
+            <input type="time" [(ngModel)]="hour.close" [disabled]="hour.closed" aria-label="Hora de cierre" />
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="profile-card">
+      <header class="card-head">
+        <div>
+          <h2>Servicio y pagos</h2>
+          <p>Condiciones que el bot explica al confirmar el pedido.</p>
+        </div>
+      </header>
+
+      <div class="grid-3">
+        <div class="form-row">
+          <label for="eta">Tiempo de entrega (min)</label>
+          <input id="eta" type="number" min="0" max="240" [(ngModel)]="form.deliveryEstimateMinutes" placeholder="45" />
+        </div>
+        <div class="form-row">
+          <label for="deliveryFee">Costo de envío</label>
+          <input id="deliveryFee" type="number" min="0" step="0.01" [(ngModel)]="form.deliveryFee" placeholder="0" />
+        </div>
+        <div class="form-row">
+          <label for="minimumOrder">Pedido mínimo</label>
+          <input id="minimumOrder" type="number" min="0" step="0.01" [(ngModel)]="form.minimumOrder" placeholder="0" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label for="deliveryZones">Zonas de reparto</label>
+        <input
+          id="deliveryZones"
+          [(ngModel)]="form.deliveryZones"
+          maxlength="1000"
+          placeholder="Vedado, Plaza, Centro…"
+        />
+      </div>
+
+      <div class="form-row">
+        <label for="paymentInstructions">Instrucciones de pago</label>
+        <textarea
+          id="paymentInstructions"
+          rows="3"
+          [(ngModel)]="form.paymentInstructions"
+          maxlength="1000"
+          placeholder="Ej: efectivo al entregar o transferencia; enviar comprobante por WhatsApp."
+        ></textarea>
+      </div>
+
+      <button
+        type="button"
+        class="toggle-row"
+        [class.active]="form.courierEnabled"
+        (click)="form.courierEnabled = !form.courierEnabled"
+      >
+        <span class="toggle-copy">
+          <strong>Reparto <span class="beta">Beta</span></strong>
+          <small>Actívalo para probar el seguimiento de reparto. Los pedidos actuales no cambian.</small>
+        </span>
+        <span class="switch" [class.on]="form.courierEnabled"></span>
+      </button>
+    </section>
+
+    <div class="form-actions">
+      <span class="hint">Puedes guardar aunque falten datos; el perfil queda como borrador.</span>
+      <button class="btn primary" type="button" (click)="save()" [disabled]="saving()">
+        {{ saving() ? 'Guardando…' : 'Guardar cambios' }}
+      </button>
+    </div>
+  }
+</div>

@@ -75,6 +75,11 @@ export const routes: Routes = [
           import('./pages/clientes/clientes.component').then(m => m.ClientesComponent),
       },
       {
+        path: 'restaurante',
+        loadComponent: () =>
+          import('./pages/restaurante/restaurante.component').then(m => m.RestauranteComponent),
+      },
+      {
         path: 'ayuda',
         loadComponent: () =>
           import('./pages/ayuda/ayuda.component').then(m => m.AyudaComponent),
