@@ -9,7 +9,7 @@
     <header class="settings-header">
       <div>
         <h2 id="settings-title">Ajustes y configuración</h2>
-        <p>Apariencia, datos del restaurante y sesiones.</p>
+        <p>Apariencia, perfil del restaurante y sesiones.</p>
       </div>
       <button #closeBtn class="modal-close" (click)="closeModal()" aria-label="Cerrar ajustes">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -58,42 +58,14 @@
       </section>
 
       <section class="settings-block">
-        <h3>Restaurante</h3>
-        <p class="block-help">Lo que el bot usa para responder a tus clientes.</p>
-
-        <div class="form-row">
-          <label for="payment">Instrucciones de pago</label>
-          <textarea
-            id="payment"
-            rows="3"
-            [(ngModel)]="formPayment"
-            placeholder="Ej: Transferencia a la tarjeta 9224… Enviar comprobante por WhatsApp."
-          ></textarea>
-        </div>
-
-        <div class="form-row delivery-field">
-          <label for="delivery">Tiempo de entrega (minutos)</label>
-          <input
-            id="delivery"
-            type="number"
-            min="0"
-            max="240"
-            [(ngModel)]="formDelivery"
-            placeholder="45"
-          />
-        </div>
-
-        <div class="actions">
-          <button class="btn primary" (click)="save()" [disabled]="saving()">
-            {{ saving() ? 'Guardando…' : 'Guardar cambios' }}
-          </button>
-          @if (saved()) {
-            <span class="save-ok">Guardado</span>
-          }
-          @if (saveError()) {
-            <span class="save-error">No se pudo guardar</span>
-          }
-        </div>
+        <h3>Perfil del restaurante</h3>
+        <p class="block-help">
+          Dirección, mapa, fotos, horario, pagos y zonas de entrega. Se llena una vez y el bot lo
+          usa para responder.
+        </p>
+        <button class="btn primary" type="button" (click)="openRestaurantProfile()">
+          Abrir perfil del restaurante
+        </button>
       </section>
 
       <section class="settings-block">

@@ -23,7 +23,6 @@ export interface AnalyticsSummary {
   readyOrders: number;
   cancelledOrders: number;
   revenueByCurrency: CurrencyAmount[];
-  averageTicketByCurrency: CurrencyAmount[];
   topProducts: TopProduct[];
   peakHours: HourCount[];
 }

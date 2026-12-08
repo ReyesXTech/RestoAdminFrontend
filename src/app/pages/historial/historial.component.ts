@@ -1,4 +1,5 @@
 import { Component, inject, signal, computed, effect, OnDestroy, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
@@ -33,6 +34,7 @@ export class HistorialComponent implements OnInit, OnDestroy {
   private clipboardService = inject(ClipboardService);
   public toastService = inject(ToastService);
   private timeService = inject(TimeService);
+  private route = inject(ActivatedRoute);
 
   readonly historyOrders = this.dataService.historyOrders;
   readonly loading = this.dataService.historyLoading;
@@ -67,9 +69,18 @@ export class HistorialComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    const thirtyDaysAgo = new Date();
-    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
-    this.searchStartDate.set(thirtyDaysAgo.toISOString().split('T')[0]);
+    const phone = this.route.snapshot.queryParamMap.get('q');
+    if (phone) {
+      // Llegada desde Clientes: buscar por teléfono sin limitar a los últimos 30 días.
+      this.searchTerm.set(phone);
+      this.searchStartDate.set('');
+      this.searchEndDate.set('');
+    } else {
+      const thirtyDaysAgo = new Date();
+      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+      this.searchStartDate.set(thirtyDaysAgo.toISOString().split('T')[0]);
+    }
+
     this.applyFilters();
   }
 

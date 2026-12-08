@@ -3,7 +3,8 @@
     <div>
       <h1>Clientes</h1>
       <p class="subtitle">
-        Personas que ya te pidieron por WhatsApp. El historial de cada una está en Pedidos.
+        Personas que ya te pidieron. Cada pedido conserva su historial; ábrelo desde el enlace
+        Historial de cada cliente.
       </p>
     </div>
     <button class="refresh-btn" (click)="refresh()">Actualizar</button>
@@ -31,14 +32,23 @@
               <td class="muted">{{ c.defaultAddress || '—' }}</td>
               <td class="num">{{ c.orderCount }}</td>
               <td>
-                <a
-                  class="wa-link"
-                  [href]="whatsappLink(c.phone)"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  WhatsApp
-                </a>
+                <div class="contact-links">
+                  <a
+                    class="wa-link"
+                    [href]="whatsappLink(c.phone)"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    WhatsApp
+                  </a>
+                  <a
+                    class="history-link"
+                    [routerLink]="['/historial']"
+                    [queryParams]="{ q: c.phone }"
+                  >
+                    Historial
+                  </a>
+                </div>
               </td>
             </tr>
           }

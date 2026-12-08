@@ -146,6 +146,34 @@
   }
 }
 
+.nav-group-toggle {
+  justify-content: flex-start;
+
+  .chevron-icon {
+    margin-left: auto;
+  }
+}
+
+.nav-submenu {
+  position: relative;
+  padding: 0 0 0.35rem 1.4rem;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    left: 1.05rem;
+    width: 1px;
+    background: var(--sidebar-border);
+  }
+
+  .nav-link {
+    padding: 0.55rem 1rem 0.55rem 1.2rem;
+    font-size: var(--text-sm);
+  }
+}
+
 .sidebar-footer {
   flex-shrink: 0;
   padding: 20px 16px;

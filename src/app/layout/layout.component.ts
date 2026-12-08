@@ -20,9 +20,12 @@ export class LayoutComponent implements OnInit {
   currentUser = this.dataService.currentUser;
   settingsModalOpen = signal(false);
   sidebarOpen = signal(false);
+  advancedOpen = signal(false);
 
   ngOnInit(): void {
     this.tenantSettings.load();
+    const adminPaths = ['/usuarios', '/auditoria', '/solicitudes'];
+    this.advancedOpen.set(adminPaths.some((path) => this.router.url.startsWith(path)));
   }
 
   readonly trialDaysLeft = computed(() => {
@@ -69,6 +72,10 @@ export class LayoutComponent implements OnInit {
 
   closeSidebar(): void {
     this.sidebarOpen.set(false);
+  }
+
+  toggleAdvanced(): void {
+    this.advancedOpen.update((open) => !open);
   }
 
   openSettings(): void {

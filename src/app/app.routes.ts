@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { LayoutComponent } from './layout/layout.component';
 import { authGuard } from './guards/auth.guard';
+import { platformOwnerGuard } from './guards/platform-owner.guard';
 
 export const routes: Routes = [
   {
@@ -61,6 +62,7 @@ export const routes: Routes = [
       },
       {
         path: 'solicitudes',
+        canActivate: [platformOwnerGuard],
         loadComponent: () =>
           import('./pages/solicitudes/solicitudes.component').then(m => m.SolicitudesComponent),
       },

@@ -7,15 +7,13 @@ import {
   OnInit,
   ViewChild,
   computed,
-  effect,
   inject,
   output,
   signal,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { Theme, ThemeService } from '../../../services/theme.service';
-import { TenantSettingsService } from '../../../services/tenant-settings.service';
 import { AuthService } from '../../../services/auth.service';
 import { DataService } from '../../../services/data.service';
 import { SessionInfo, UserRole } from '../../../models';
@@ -23,15 +21,15 @@ import { SessionInfo, UserRole } from '../../../models';
 @Component({
   selector: 'app-settings-modal',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule],
   templateUrl: './settings-modal.component.html',
   styleUrls: ['./settings-modal.component.scss'],
 })
 export class SettingsModalComponent implements OnInit, AfterViewInit, OnDestroy {
   private themeService = inject(ThemeService);
-  private settingsService = inject(TenantSettingsService);
   private auth = inject(AuthService);
   private data = inject(DataService);
+  private router = inject(Router);
 
   close = output<void>();
 
@@ -39,15 +37,7 @@ export class SettingsModalComponent implements OnInit, AfterViewInit, OnDestroy 
 
   readonly currentTheme = this.themeService.currentTheme;
   readonly previewEnabled = this.themeService.previewEnabled;
-  readonly settings = this.settingsService.settings;
-  readonly loading = this.settingsService.loading;
   readonly currentUser = this.data.currentUser;
-
-  formPayment = '';
-  formDelivery: number | null = null;
-  saving = signal(false);
-  saved = signal(false);
-  saveError = signal(false);
 
   sessions = signal<SessionInfo[]>([]);
   sessionsLoading = signal(false);
@@ -64,21 +54,10 @@ export class SettingsModalComponent implements OnInit, AfterViewInit, OnDestroy 
     return role;
   });
 
-  constructor() {
-    effect(() => {
-      const settings = this.settings();
-      if (!settings) return;
-
-      this.formPayment = settings.paymentInstructions ?? '';
-      this.formDelivery = settings.deliveryEstimateMinutes ?? null;
-    });
-  }
-
   ngOnInit(): void {
     this.previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    this.settingsService.load();
     void this.loadSessions();
   }
 
@@ -99,34 +78,17 @@ export class SettingsModalComponent implements OnInit, AfterViewInit, OnDestroy 
     this.close.emit();
   }
 
+  openRestaurantProfile(): void {
+    this.close.emit();
+    void this.router.navigate(['/restaurante']);
+  }
+
   setTheme(theme: Theme): void {
     this.themeService.setTheme(theme);
   }
 
   togglePreview(): void {
     this.themeService.togglePreview();
-  }
-
-  async save(): Promise<void> {
-    this.saving.set(true);
-    this.saved.set(false);
-    this.saveError.set(false);
-
-    const ok = await this.settingsService.save(
-      this.formPayment.trim() || null,
-      this.formDelivery !== null && this.formDelivery !== undefined
-        ? Number(this.formDelivery)
-        : null,
-    );
-
-    this.saving.set(false);
-    this.saved.set(ok);
-    this.saveError.set(!ok);
-
-    setTimeout(() => {
-      this.saved.set(false);
-      this.saveError.set(false);
-    }, 4000);
   }
 
   async loadSessions(): Promise<void> {

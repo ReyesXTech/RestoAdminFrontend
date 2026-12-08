@@ -27,14 +27,6 @@
         </div>
       }
 
-      @for (a of s.averageTicketByCurrency; track a.currency) {
-        <div class="stat-card">
-          <span class="stat-label">Ticket promedio ({{ a.currency }})</span>
-          <span class="stat-value">{{ a.amount | number: '1.0-2' }}</span>
-          <span class="stat-hint">por pedido listo</span>
-        </div>
-      }
-
       <div class="stat-card">
         <span class="stat-label">Cancelados</span>
         <span class="stat-value">{{ s.cancelledOrders }}</span>
@@ -68,7 +60,11 @@
       }
     </div>
 
-    <h2 class="section-title">Horas con más pedidos</h2>
+    <h2 class="section-title">Horas de entrega más pedidas</h2>
+    <p class="section-hint">
+      Según la hora para la que el cliente pidió el pedido, no la hora en que lo hizo.
+      No incluye cancelados.
+    </p>
     <div class="table-card">
       @if (s.peakHours.length === 0) {
         <div class="empty">Todavía no hay pedidos.</div>
@@ -76,7 +72,7 @@
         <table>
           <thead>
             <tr>
-              <th>Hora</th>
+              <th>Hora de entrega</th>
               <th>Pedidos</th>
               <th></th>
             </tr>
