@@ -1,4 +1,4 @@
-import { Component, inject, signal, OnInit, OnDestroy } from '@angular/core';
+import { Component, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DataService } from '../../services/data.service';
 import { ClipboardService } from '../../services/clipboard.service';
@@ -11,6 +11,7 @@ import { IsUrgentPipe } from '../../pipes/is-urgent.pipe';
 import { OrderListComponent } from '../../shared/components/order-list/order-list.component';
 import { CreateOrderModalComponent } from '../../shared/components/create-order-modal/create-order-modal.component';
 import { EditOrderModalComponent } from '../../shared/components/edit-order-modal/edit-order-modal.component';
+import { TooltipDirective } from '../../shared/directives/tooltip.directive';
 
 @Component({
   selector: 'app-pedidos',
@@ -22,11 +23,12 @@ import { EditOrderModalComponent } from '../../shared/components/edit-order-moda
     OrderListComponent,
     CreateOrderModalComponent,
     EditOrderModalComponent,
+    TooltipDirective,
   ],
   templateUrl: './pedidos.component.html',
   styleUrls: ['./pedidos.component.scss'],
 })
-export class PedidosComponent implements OnInit, OnDestroy {
+export class PedidosComponent implements OnInit {
   public dataService = inject(DataService);
   private clipboardService = inject(ClipboardService);
   public toastService = inject(ToastService);
@@ -77,12 +79,7 @@ export class PedidosComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.toastService.clear();
     this.loadOrders();
-  }
-
-  ngOnDestroy(): void {
-    this.toastService.clear();
   }
 
   private loadOrders(): void {

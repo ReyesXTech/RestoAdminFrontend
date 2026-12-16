@@ -1,14 +1,15 @@
 import { Component, effect, inject, input, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { OrderDetailResponse, OrderStatus } from '../../../models';
+import { TooltipDirective } from '../../directives/tooltip.directive';
+import { OrderDetailResponse, OrderStatus, Currency } from '../../../models';
 import { TimeService } from '../../../services/time.service';
 import { OrdersService } from '../../../services/orders.service';
 
 @Component({
   selector: 'app-pending-ready-order-detail-modal',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TooltipDirective],
   templateUrl: './pending-ready-order-detail-modal.component.html',
   styleUrls: ['./pending-ready-order-detail-modal.component.scss'],
 })
@@ -52,6 +53,18 @@ export class PendingReadyOrderDetailModalComponent {
 
   statusLabel(status: OrderStatus): string {
     return OrderStatus[status] ?? String(status);
+  }
+
+  currencyLabel(currency: Currency | string | null | undefined): string {
+    if (!currency) return '';
+    if (typeof currency === 'string') return currency;
+    return Currency[currency] ?? '';
+  }
+
+  deliveryOwnerLabel(owner: string | number | null | undefined): string {
+    if (owner === 'Restaurant' || owner === 0) return 'Restaurante';
+    if (owner === 'Messenger' || owner === 1) return 'Mensajero';
+    return '—';
   }
 
   // Tooltip de dirección

@@ -63,7 +63,7 @@
       <div class="grid-2">
         <div class="form-row">
           <label for="name">Nombre del negocio *</label>
-          <input id="name" [(ngModel)]="form.name" maxlength="200" placeholder="Rei Sushi" />
+          <input id="name" [(ngModel)]="form.name" maxlength="200" placeholder="Por definir…" />
         </div>
         <div class="form-row">
           <label for="cuisine">Tipo de cocina</label>
@@ -287,6 +287,44 @@
         </div>
       </header>
 
+      <h3 class="service-subtitle">Cobro del envío</h3>
+      <div class="delivery-mode-grid">
+        <label class="mode-card" [class.active]="form.deliveryFeeMode === 'Messenger'">
+          <input
+            type="radio"
+            name="deliveryFeeMode"
+            [(ngModel)]="form.deliveryFeeMode"
+            value="Messenger"
+          />
+          <strong>Mensajeros</strong>
+          <span>El cliente paga el envío aparte al mensajero. No es venta del restaurante.</span>
+        </label>
+        <label class="mode-card" [class.active]="form.deliveryFeeMode === 'Restaurant'">
+          <input
+            type="radio"
+            name="deliveryFeeMode"
+            [(ngModel)]="form.deliveryFeeMode"
+            value="Restaurant"
+          />
+          <strong>Restaurante</strong>
+          <span>El restaurante cobra el envío y sí cuenta como ingreso suyo.</span>
+        </label>
+        <label class="mode-card" [class.active]="form.deliveryFeeMode === 'Custom'">
+          <input
+            type="radio"
+            name="deliveryFeeMode"
+            [(ngModel)]="form.deliveryFeeMode"
+            value="Custom"
+          />
+          <strong>Personalizado</strong>
+          <span>Se decide por zona, con posibilidad de cambiarlo en cada pedido.</span>
+        </label>
+      </div>
+      <p class="hint">
+        Los precios de los productos son siempre los del restaurante. El envío puede pagarse en
+        CUP, USD o EUR. Por defecto lo cobra el mensajero.
+      </p>
+
       <h3 class="service-subtitle">Zonas de entrega</h3>
       <p class="hint">Lugar y costo de envío obligatorios. Tiempo y pedido mínimo son opcionales.</p>
 
@@ -296,6 +334,8 @@
           <span>Costo *</span>
           <span>Tiempo (min)</span>
           <span>Mínimo</span>
+          <span>Cobro</span>
+          <span>Moneda</span>
           <span></span>
         </div>
         @for (zone of form.zones; track $index) {
@@ -330,11 +370,21 @@
               placeholder="500"
               aria-label="Pedido mínimo"
             />
+            <select [(ngModel)]="zone.feeOwner" aria-label="Quién cobra el envío de esta zona">
+              <option value="Messenger">Mensajero</option>
+              <option value="Restaurant">Restaurante</option>
+            </select>
+            <select [(ngModel)]="zone.feeCurrency" aria-label="Moneda del envío">
+              <option value="CUP">CUP</option>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+            </select>
             <button
               class="zone-remove"
               type="button"
               (click)="removeZone($index)"
               aria-label="Eliminar zona"
+              appTooltip="Eliminar zona"
             >
               ✕
             </button>

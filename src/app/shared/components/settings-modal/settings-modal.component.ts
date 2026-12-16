@@ -14,6 +14,7 @@ import {
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { Theme, ThemeService } from '../../../services/theme.service';
+import { TooltipDirective } from '../../directives/tooltip.directive';
 import { AuthService } from '../../../services/auth.service';
 import { DataService } from '../../../services/data.service';
 import { SessionInfo, UserRole } from '../../../models';
@@ -21,7 +22,7 @@ import { SessionInfo, UserRole } from '../../../models';
 @Component({
   selector: 'app-settings-modal',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TooltipDirective],
   templateUrl: './settings-modal.component.html',
   styleUrls: ['./settings-modal.component.scss'],
 })
@@ -81,6 +82,11 @@ export class SettingsModalComponent implements OnInit, AfterViewInit, OnDestroy 
   openRestaurantProfile(): void {
     this.close.emit();
     void this.router.navigate(['/restaurante']);
+  }
+
+  openWhatsApp(): void {
+    this.close.emit();
+    void this.router.navigate(['/whatsapp']);
   }
 
   setTheme(theme: Theme): void {

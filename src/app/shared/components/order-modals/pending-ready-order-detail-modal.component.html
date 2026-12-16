@@ -7,7 +7,7 @@
         [class.pending]="order()!.status === OrderStatus.Pendiente"
         [class.ready]="order()!.status === OrderStatus.Listo"
       >
-        <button (click)="onClose()" class="close-btn">
+        <button (click)="onClose()" class="close-btn" appTooltip="Cerrar">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               stroke-linecap="round"
@@ -89,11 +89,50 @@
           </div>
         </div>
 
+        <!-- Envío -->
+        @if (order()!.deliveryZoneName || order()!.deliveryFeeAmount != null) {
+          <div class="info-section">
+            <h3 class="section-title">Envío</h3>
+            <div class="delivery-info-card">
+              <div class="info-item">
+                <span class="label">Zona</span>
+                <span class="value">{{ order()!.deliveryZoneName || '—' }}</span>
+              </div>
+              @if (order()!.deliveryFeeAmount != null) {
+                <div class="info-item">
+                  <span class="label">Costo</span>
+                  <span class="value">
+                    {{ order()!.deliveryFeeAmount | number: '1.0-2' }}
+                    {{ currencyLabel(order()!.deliveryFeeCurrency) }}
+                  </span>
+                </div>
+                <div class="info-item">
+                  <span class="label">Cobrado por</span>
+                  <span class="value">{{ deliveryOwnerLabel(order()!.deliveryFeeOwner) }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        }
+
         <!-- Total -->
         <div class="total-section">
-          <span class="total-label">TOTAL</span>
-          <span class="total-amount">{{ order()!.totalAmount | currency }}</span>
+          <span class="total-label">PRODUCTOS</span>
+          <span class="total-amount">
+            {{ order()!.totalAmount | number: '1.0-2' }} {{ currencyLabel(order()!.totalCurrency) }}
+          </span>
         </div>
+
+        @if (order()!.restaurantPaymentAmount !== order()!.totalAmount ||
+             order()!.restaurantPaymentCurrency !== order()!.totalCurrency) {
+          <div class="total-section">
+            <span class="total-label">PAGO AL RESTAURANTE</span>
+            <span class="total-amount">
+              {{ order()!.restaurantPaymentAmount | number: '1.0-2' }}
+              {{ currencyLabel(order()!.restaurantPaymentCurrency) }}
+            </span>
+          </div>
+        }
 
         <!-- Nota interna -->
         <div class="info-section">

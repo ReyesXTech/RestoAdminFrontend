@@ -1,6 +1,6 @@
 import { Component, inject, input, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { OrderListItemDto, OrderStatus } from '../../../models';
+import { OrderListItemDto, OrderStatus, Currency } from '../../../models';
 import { ClipboardService } from '../../../services/clipboard.service';
 import { TooltipService } from '../../../services/tooltip.service';
 
@@ -29,6 +29,18 @@ export class OrderCardComponent {
 
   // Exponer enum a la plantilla
   readonly OrderStatus = OrderStatus;
+
+  currencyLabel(currency: Currency | string | null | undefined): string {
+    if (!currency) return '';
+    if (typeof currency === 'string') return currency;
+    return Currency[currency] ?? '';
+  }
+
+  deliveryOwnerLabel(owner: string | number | null | undefined): string {
+    if (owner === 'Restaurant' || owner === 0) return 'restaurante';
+    if (owner === 'Messenger' || owner === 1) return 'mensajero';
+    return '';
+  }
 
   showActionTooltip(event: MouseEvent, action: string): void {
     const button = event.currentTarget as HTMLElement;

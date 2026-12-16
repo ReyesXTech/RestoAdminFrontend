@@ -35,6 +35,12 @@
       <span class="preview-total-label">Total</span>
       <span class="preview-total-amount">{{ order().totalAmount | currency }}</span>
     </div>
+    @if (order().deliveryFeeAmount != null) {
+      <div class="preview-delivery">
+        <span>Envío ({{ deliveryOwnerLabel(order().deliveryFeeOwner) }})</span>
+        <span>{{ order().deliveryFeeAmount | number: '1.0-2' }} {{ currencyLabel(order().deliveryFeeCurrency) }}</span>
+      </div>
+    }
   </div>
 
   <div class="order-main">
@@ -127,6 +133,30 @@
         </svg>
         <span>{{ getAddressDisplay() }}</span>
       </div>
+      @if (order().deliveryFeeAmount != null || order().deliveryZoneName) {
+        <div class="order-delivery">
+          <svg
+            class="detail-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path d="M3 7h11v10H3z" />
+            <path d="M14 10h4l3 3v4h-7z" />
+            <circle cx="7" cy="18" r="1.5" />
+            <circle cx="18" cy="18" r="1.5" />
+          </svg>
+          <span>
+            {{ order().deliveryZoneName || 'Entrega' }}
+            @if (order().deliveryFeeAmount != null) {
+              · Envío {{ order().deliveryFeeAmount | number: '1.0-2' }}
+              {{ currencyLabel(order().deliveryFeeCurrency) }}
+              ({{ deliveryOwnerLabel(order().deliveryFeeOwner) }})
+            }
+          </span>
+        </div>
+      }
       @if (order().phone) {
         <div
           class="order-phone"

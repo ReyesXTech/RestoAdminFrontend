@@ -19,11 +19,23 @@ import {
 import { AddressDto } from '../../../models/';
 import { ProductResponse } from '../../../models/product.models';
 import { Subscription, map, startWith, Observable, of } from 'rxjs';
+import { TooltipDirective } from '../../directives/tooltip.directive';
+import {
+  CountryCode,
+  DEFAULT_PHONE_COUNTRY,
+  countryName,
+  formatInternationalPhone,
+  isValidPhone,
+  parseStoredPhone,
+  phoneGroupValidator,
+  toE164,
+} from '../../phone/phone.utils';
+import { PhoneCountrySelectComponent } from '../phone-country-select/phone-country-select.component';
 
 @Component({
   selector: 'app-edit-order-modal',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, TooltipDirective, PhoneCountrySelectComponent],
   templateUrl: './edit-order-modal.component.html',
   styleUrls: ['./edit-order-modal.component.scss'],
 })
@@ -37,14 +49,6 @@ export class EditOrderModalComponent implements OnInit, OnDestroy {
   close = output<void>();
   updated = output<void>();
 
-  readonly countryCodes = [
-    { code: '+53', name: 'Cuba' },
-    { code: '+1', name: 'EE.UU./Canadá' },
-    { code: '+34', name: 'España' },
-    { code: '+52', name: 'México' },
-    { code: '+54', name: 'Argentina' },
-  ];
-
   readonly availableProducts = this.menuService.products;
 
   private searchSubscriptions: Subscription[] = [];
@@ -54,17 +58,20 @@ export class EditOrderModalComponent implements OnInit, OnDestroy {
   isLoading = signal(false);
   originalOrder: OrderDetailResponse | null = null;
 
-  orderForm = this.fb.group({
-    clientName: ['', Validators.required],
-    phoneCountryCode: ['+53', Validators.required],
-    phoneNationalNumber: ['', [Validators.required, Validators.pattern(/^\d{6,12}$/)]],
-    city: ['', Validators.maxLength(100)],
-    municipality: ['', Validators.required],
-    street: ['', Validators.required],
-    additionalInfo: [''],
-    desiredDeliveryTimeAtLocal: ['', Validators.required],
-    items: this.fb.array([]),
-  });
+  orderForm = this.fb.group(
+    {
+      clientName: ['', Validators.required],
+      phoneCountryIso: [DEFAULT_PHONE_COUNTRY as CountryCode, Validators.required],
+      phoneNationalNumber: ['', [Validators.required, Validators.pattern(/^\d+$/)]],
+      city: ['', Validators.maxLength(100)],
+      municipality: ['', Validators.required],
+      street: ['', Validators.required],
+      additionalInfo: [''],
+      desiredDeliveryTimeAtLocal: ['', Validators.required],
+      items: this.fb.array([]),
+    },
+    { validators: phoneGroupValidator },
+  );
 
   constructor() {
     this.menuService.loadProducts({ isActive: true });
@@ -94,11 +101,11 @@ export class EditOrderModalComponent implements OnInit, OnDestroy {
   }
 
   private patchFormWithOrder(order: OrderDetailResponse): void {
-    // Teléfono: separar código de país y número
-    const phoneInfo = this.parsePhone(order.phone);
+    // Teléfono: separar país y número nacional
+    const phoneInfo = parseStoredPhone(order.phone);
     this.orderForm.patchValue({
       clientName: order.clientName,
-      phoneCountryCode: phoneInfo.countryCode,
+      phoneCountryIso: phoneInfo.countryIso,
       phoneNationalNumber: phoneInfo.nationalNumber,
       desiredDeliveryTimeAtLocal: this.formatDateForInput(order.desiredDeliveryTimeAtLocal),
       city: order.deliveryAddress.city,
@@ -121,21 +128,6 @@ export class EditOrderModalComponent implements OnInit, OnDestroy {
     if (itemsArray.length === 0) {
       this.addItem(); // Asegurar al menos un ítem
     }
-  }
-
-  private parsePhone(phone: string): { countryCode: string; nationalNumber: string } {
-    const matchedCode = this.countryCodes.find((c) => phone.startsWith(c.code));
-    if (matchedCode) {
-      // Extraemos el número nacional y le quitamos los espacios
-      const rawNational = phone.substring(matchedCode.code.length).replace(/\s/g, '');
-      return {
-        countryCode: matchedCode.code,
-        nationalNumber: rawNational,
-      };
-    }
-    // Fallback: limpiamos todo el string y asumimos código +53
-    const cleanPhone = phone.replace(/\s/g, '');
-    return { countryCode: '+53', nationalNumber: cleanPhone };
   }
 
   private formatDateForInput(isoString: string): string {
@@ -235,9 +227,30 @@ export class EditOrderModalComponent implements OnInit, OnDestroy {
   }
 
   private getFullPhoneNumber(): string {
-    const code = this.orderForm.get('phoneCountryCode')?.value || '';
+    const iso = this.orderForm.get('phoneCountryIso')?.value as CountryCode | null;
     const number = this.orderForm.get('phoneNationalNumber')?.value || '';
-    return code + number;
+    return toE164(iso, number);
+  }
+
+  /** Deja solo dígitos en el número local (máx. 15, límite de E.164). */
+  onPhoneInput(): void {
+    const control = this.orderForm.get('phoneNationalNumber');
+    const digits = String(control?.value ?? '').replace(/\D/g, '').slice(0, 15);
+    if (digits !== control?.value) {
+      control?.setValue(digits);
+    }
+  }
+
+  phoneCountryName(): string {
+    return countryName(this.orderForm.get('phoneCountryIso')?.value as CountryCode);
+  }
+
+  /** Número internacional legible; vacío si aún no es válido. */
+  phoneDisplay(): string {
+    const iso = this.orderForm.get('phoneCountryIso')?.value as CountryCode;
+    const national = this.orderForm.get('phoneNationalNumber')?.value || '';
+    if (!isValidPhone(iso, national)) return '';
+    return formatInternationalPhone(iso, national);
   }
 
   async onSubmit(): Promise<void> {

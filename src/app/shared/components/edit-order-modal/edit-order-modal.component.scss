@@ -207,7 +207,7 @@ $amber-border: var(--amber-border); // amber-300
   align-items: stretch;
 
   .country-code-select {
-    flex: 0 0 140px;
+    flex: 0 1 220px;
     min-width: 0;
     padding: 0.875rem 2.5rem 0.875rem 0.75rem;
     border: 2px solid var(--border-color);
@@ -243,6 +243,17 @@ $amber-border: var(--amber-border); // amber-300
     flex: 1;
     min-width: 0;
   }
+}
+
+.phone-hint {
+  margin: 0.5rem 0 0;
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  color: var(--text-muted);
+}
+
+.phone-hint-error {
+  color: var(--danger-text);
 }
 
 // ===== SELECTS =====

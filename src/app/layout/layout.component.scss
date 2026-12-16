@@ -22,6 +22,19 @@
   flex-shrink: 0;
   border-right: 1px solid var(--sidebar-border);
   overflow: hidden;
+  transition: width 200ms ease;
+}
+
+/* Menú recogido en escritorio: se esconde y el contenido ocupa todo el ancho. */
+@media (min-width: 993px) {
+  .layout-container.sidebar-collapsed .sidebar {
+    width: 0;
+    border-right: 0;
+  }
+
+  .layout-container.sidebar-collapsed .sidebar > * {
+    min-width: 208px;
+  }
 }
 
 .sidebar-header {
@@ -395,32 +408,29 @@
   padding: 24px;
 }
 
-/* Mobile Menu Button */
-.mobile-menu-btn {
-  display: none;
-  position: fixed;
-  top: 16px;
-  left: 16px;
-  z-index: 100;
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
-  background-color: var(--surface-bg);
-  color: var(--text-primary);
-  border: 1px solid var(--border-color);
-  box-shadow: var(--shadow-md);
-  cursor: pointer;
+/* Sidebar Toggle Button (recoge/expande el menú) */
+.sidebar-toggle-btn {
+  display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: var(--btn-ghost-bg);
+  color: var(--text-secondary);
+  border: none;
+  cursor: pointer;
   @include transition(all, 150ms);
 
   svg {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
   }
 
   &:hover {
-    background-color: var(--surface-muted);
+    background-color: var(--btn-ghost-hover);
+    color: var(--text-primary);
   }
 }
 
@@ -468,10 +478,6 @@
 
 /* Responsive */
 @media (max-width: 992px) {
-  .mobile-menu-btn {
-    display: flex;
-  }
-
   .sidebar-close-btn {
     display: flex;
   }

@@ -1,20 +1,21 @@
-import { Component, inject, signal, effect, OnDestroy, OnInit } from '@angular/core';
+import { Component, computed, inject, signal, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { DataService } from '../../services/data.service';
 import { ClipboardService } from '../../services/clipboard.service';
 import { ToastService } from '../../services/toast.service';
 import { OrderListItemDto, OrderDetailResponse } from '../../models';
 import { CancelledOrderDetailModalComponent } from '../../shared/components/order-modals/cancelled-order-detail-modal.component';
+import { ConfirmModalComponent } from '../../shared/components/confirm-modal/confirm-modal.component';
 import { TooltipService } from '../../services/tooltip.service';
 
 @Component({
   selector: 'app-cancelados',
   standalone: true,
-  imports: [CommonModule, CancelledOrderDetailModalComponent],
+  imports: [CommonModule, CancelledOrderDetailModalComponent, ConfirmModalComponent],
   templateUrl: './cancelados.component.html',
   styleUrls: ['./cancelados.component.scss'],
 })
-export class CanceladosComponent implements OnInit, OnDestroy {
+export class CanceladosComponent implements OnInit {
   private dataService = inject(DataService);
   private clipboardService = inject(ClipboardService);
   private tooltipService = inject(TooltipService);
@@ -25,22 +26,30 @@ export class CanceladosComponent implements OnInit, OnDestroy {
   readonly hasMore = this.dataService.cancelledHasMore;
 
   selectedOrder = signal<OrderDetailResponse | null>(null);
-  toasts = signal<ReturnType<typeof this.toastService.getToasts>>([]);
-  private effectRef?: ReturnType<typeof effect>;
+  readonly pendingRestore = signal<OrderListItemDto | null>(null);
 
-  constructor() {
-    this.effectRef = effect(() => {
-      this.toasts.set(this.toastService.getToasts());
-    });
-  }
+  readonly restoreMessage = computed(() => {
+    const order = this.pendingRestore();
+    return order
+      ? `El pedido de ${order.clientName} volverá a la lista de pendientes de hoy.`
+      : '';
+  });
 
   ngOnInit(): void {
     this.dataService.loadCancelledOrders();
   }
 
-  ngOnDestroy(): void {
-    this.toastService.clear();
-    this.effectRef?.destroy();
+  /** Solo se puede restaurar un pedido del día actual (la lista de pendientes es de hoy). */
+  isToday(order: OrderListItemDto): boolean {
+    const created = new Date(order.creationAtLocalTime);
+    if (Number.isNaN(created.getTime())) return false;
+
+    const now = new Date();
+    return (
+      created.getFullYear() === now.getFullYear() &&
+      created.getMonth() === now.getMonth() &&
+      created.getDate() === now.getDate()
+    );
   }
 
   onContentScroll(event: Event): void {
@@ -69,7 +78,24 @@ export class CanceladosComponent implements OnInit, OnDestroy {
     this.clipboardService.copyPhone(phone);
   }
 
-  // NUEVOS MÉTODOS
+  requestRestore(order: OrderListItemDto): void {
+    this.tooltipService.hide();
+    if (!this.isToday(order)) return;
+    this.pendingRestore.set(order);
+  }
+
+  cancelRestore(): void {
+    this.pendingRestore.set(null);
+  }
+
+  async confirmRestore(): Promise<void> {
+    const order = this.pendingRestore();
+    if (!order) return;
+
+    this.pendingRestore.set(null);
+    await this.restoreOrder(order.id);
+  }
+
   async restoreOrder(orderId: string): Promise<void> {
     try {
       await this.dataService.revertToPending(orderId);

@@ -1,0 +1,152 @@
+<div class="whatsapp-page">
+  <header class="page-header">
+    <div>
+      <h1>WhatsApp</h1>
+      <p class="subtitle">Conecta el número de WhatsApp de tu restaurante.</p>
+    </div>
+    <button class="btn ghost" type="button" (click)="load()" [disabled]="loading() || busy()">
+      Actualizar
+    </button>
+  </header>
+
+  @if (loading()) {
+    <div class="card empty">Consultando estado…</div>
+  } @else {
+    <section class="card">
+      <div class="status-row">
+        <div>
+          <span class="eyebrow">Estado</span>
+          <h2>{{ title() }}</h2>
+          @if (status().state === 'connected' && status().phoneNumber) {
+            <p class="hint">Número: <strong>{{ status().phoneNumber }}</strong></p>
+          }
+        </div>
+        <span class="status-pill" [class.ok]="status().connected" [class.warn]="!status().connected">
+          {{ status().connected ? 'Conectado' : 'Desconectado' }}
+        </span>
+      </div>
+
+      @if (status().state === 'connected') {
+        <p class="hint">Los pedidos que entren por WhatsApp llegarán a este número.</p>
+        <div class="actions">
+          <button class="btn danger" type="button" (click)="requestDisconnect()" [disabled]="busy()">
+            Desconectar
+          </button>
+        </div>
+      } @else if (status().state === 'waiting') {
+        @if (pairing()) {
+          <div class="qr-box">
+            <div class="qr-placeholder">
+              <span class="spinner"></span>
+              <p>Confirmando la conexión…</p>
+            </div>
+            <div>
+              <p class="hint">
+                El teléfono está iniciando sesión con WhatsApp. Esta pantalla se actualizará sola
+                cuando termine.
+              </p>
+              <div class="actions">
+                <button class="btn danger" type="button" (click)="cancel()" [disabled]="busy()">
+                  Cancelar
+                </button>
+              </div>
+            </div>
+          </div>
+        } @else {
+        <div class="qr-box">
+          @if (qrSrc()) {
+            <img [src]="qrSrc()!" alt="Código QR para conectar WhatsApp" />
+          } @else {
+            <div class="qr-placeholder">
+              <span class="spinner"></span>
+              <p>Preparando el código…</p>
+            </div>
+          }
+          <div>
+            <ol class="steps">
+              <li>Abre WhatsApp en el teléfono del restaurante.</li>
+              <li>Entra en <strong>Dispositivos vinculados</strong>.</li>
+              <li>Pulsa <strong>Vincular un dispositivo</strong> y escanea el código.</li>
+            </ol>
+            <p class="hint">El código se renueva solo; puedes escanear cuando quieras. Esta pantalla cambia cuando el número quede conectado.</p>
+            <div class="actions">
+              <button class="btn ghost" type="button" (click)="regenerate()" [disabled]="busy()">
+                Regenerar código
+              </button>
+              <button class="btn danger" type="button" (click)="cancel()" [disabled]="busy()">
+                Cancelar
+              </button>
+            </div>
+          </div>
+        </div>
+        }
+      } @else if (status().state === 'disconnected') {
+        <p class="hint">
+          La conexión existe pero el número no está vinculado. Puedes reconectarlo escaneando un
+          código nuevo o eliminar la conexión.
+        </p>
+        <div class="actions">
+          <button class="btn primary" type="button" (click)="connect('disconnected')" [disabled]="busy()">
+            Reconectar
+          </button>
+          <button class="btn danger" type="button" (click)="requestDelete()" [disabled]="busy()">
+            Eliminar conexión
+          </button>
+        </div>
+      } @else if (status().state === 'error') {
+        <p class="hint">{{ status().error || 'No pudimos consultar WhatsApp. Inténtalo de nuevo.' }}</p>
+        <div class="actions">
+          <button class="btn primary" type="button" (click)="load()" [disabled]="busy()">
+            Reintentar
+          </button>
+        </div>
+      } @else {
+        <p class="hint">
+          Este restaurante todavía no tiene una conexión de WhatsApp. Conecta el número para
+          empezar a recibir pedidos.
+        </p>
+        <div class="actions">
+          <button class="btn primary" type="button" (click)="connect('none')" [disabled]="busy()">
+            Conectar número
+          </button>
+          <button
+            class="btn ghost icon-btn"
+            type="button"
+            (click)="cleanup()"
+            [disabled]="busy()"
+            aria-label="Limpiar restos de una conexión anterior"
+            appTooltip="Limpiar restos de una conexión anterior"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+            </svg>
+          </button>
+        </div>
+      }
+    </section>
+  }
+
+  @if (confirm()) {
+    <div class="confirm-overlay" (click)="cancelConfirm()">
+      <div class="confirm-card" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+        <h3>{{ confirmTitle() }}</h3>
+        <p class="hint">{{ confirmMessage() }}</p>
+        <div class="actions">
+          <button class="btn ghost" type="button" (click)="cancelConfirm()">Cancelar</button>
+          <button class="btn danger" type="button" (click)="confirmAction()">{{ confirmLabel() }}</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (busy()) {
+    <div class="blocking-overlay" role="status" aria-live="polite">
+      <div class="blocking-card">
+        <span class="spinner"></span>
+        <p>{{ busyText() }}</p>
+        <span class="blocking-hint">Espera, no cierres esta pantalla.</span>
+      </div>
+    </div>
+  }
+</div>

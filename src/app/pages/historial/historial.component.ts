@@ -1,4 +1,4 @@
-import { Component, inject, signal, computed, effect, OnDestroy, OnInit } from '@angular/core';
+import { Component, inject, signal, computed, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -59,15 +59,6 @@ export class HistorialComponent implements OnInit, OnDestroy {
 
   selectedOrder = signal<OrderDetailResponse | null>(null);
 
-  toasts = signal<ReturnType<typeof this.toastService.getToasts>>([]);
-  private effectRef?: ReturnType<typeof effect>;
-
-  constructor() {
-    this.effectRef = effect(() => {
-      this.toasts.set(this.toastService.getToasts());
-    });
-  }
-
   ngOnInit(): void {
     const phone = this.route.snapshot.queryParamMap.get('q');
     if (phone) {
@@ -85,8 +76,6 @@ export class HistorialComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.toastService.clear();
-    this.effectRef?.destroy();
     this.searchSubscription.unsubscribe();
   }
 

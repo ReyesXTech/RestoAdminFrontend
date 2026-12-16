@@ -1,6 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { DataService } from '../../services/data.service';
+import { ToastService } from '../../services/toast.service';
 import { TenantRequestResponse } from '../../models';
 
 @Component({
@@ -12,6 +13,7 @@ import { TenantRequestResponse } from '../../models';
 })
 export class SolicitudesComponent implements OnInit {
   private dataService = inject(DataService);
+  private toast = inject(ToastService);
 
   readonly requests = this.dataService.tenantRequests;
   readonly loading = this.dataService.tenantRequestsLoading;
@@ -30,14 +32,24 @@ export class SolicitudesComponent implements OnInit {
     );
     if (!ok) return;
 
-    void this.dataService.approveTenantRequest(request.id);
+    void this.dataService.approveTenantRequest(request.id).then((success) => {
+      this.toast.show(
+        success ? 'Solicitud aprobada' : 'No se pudo aprobar la solicitud',
+        success ? 'success' : 'error',
+      );
+    });
   }
 
   reject(request: TenantRequestResponse): void {
     const reason = prompt(`Motivo del rechazo de "${request.restaurantName}" (opcional):`, '');
     if (reason === null) return;
 
-    void this.dataService.rejectTenantRequest(request.id, reason);
+    void this.dataService.rejectTenantRequest(request.id, reason).then((success) => {
+      this.toast.show(
+        success ? 'Solicitud rechazada' : 'No se pudo rechazar la solicitud',
+        success ? 'success' : 'error',
+      );
+    });
   }
 
   statusLabel(status: string): string {

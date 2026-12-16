@@ -2,11 +2,12 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { DataService } from '../../services/data.service';
+import { TooltipDirective } from '../../shared/directives/tooltip.directive';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, TooltipDirective],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss'],
 })
@@ -16,8 +17,13 @@ export class LoginComponent {
 
   identifier = '';
   password = '';
+  showPassword = signal(false);
   error = signal(false);
   loading = signal(false);
+
+  togglePassword(): void {
+    this.showPassword.update((visible) => !visible);
+  }
 
   async onSubmit(): Promise<void> {
     this.error.set(false);

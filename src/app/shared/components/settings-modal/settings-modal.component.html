@@ -11,7 +11,7 @@
         <h2 id="settings-title">Ajustes y configuración</h2>
         <p>Apariencia, perfil del restaurante y sesiones.</p>
       </div>
-      <button #closeBtn class="modal-close" (click)="closeModal()" aria-label="Cerrar ajustes">
+      <button #closeBtn class="modal-close" (click)="closeModal()" aria-label="Cerrar ajustes" appTooltip="Cerrar ajustes">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
@@ -65,6 +65,16 @@
         </p>
         <button class="btn primary" type="button" (click)="openRestaurantProfile()">
           Abrir perfil del restaurante
+        </button>
+      </section>
+
+      <section class="settings-block">
+        <h3>WhatsApp</h3>
+        <p class="block-help">
+          Conecta el número de WhatsApp del restaurante con un código QR y revisa su estado.
+        </p>
+        <button class="btn primary" type="button" (click)="openWhatsApp()">
+          Conectar WhatsApp
         </button>
       </section>
 

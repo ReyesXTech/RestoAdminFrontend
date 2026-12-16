@@ -5,7 +5,7 @@
         <span class="header-icon">📦</span>
         <h2>Nuevo Pedido</h2>
       </div>
-      <button class="close-btn" (click)="onClose()" aria-label="Cerrar">✕</button>
+      <button class="close-btn" (click)="onClose()" aria-label="Cerrar" appTooltip="Cerrar">✕</button>
     </div>
 
     <div class="modal-body">
@@ -35,23 +35,28 @@
               Teléfono *
             </label>
             <div class="phone-input-group">
-              <select
-                formControlName="phoneCountryCode"
-                class="country-code-select"
-                id="countryCode"
-              >
-                @for (cc of countryCodes; track cc.code) {
-                  <option [value]="cc.code">{{ cc.code }} {{ cc.name }}</option>
-                }
-              </select>
+              <app-phone-country-select formControlName="phoneCountryIso"></app-phone-country-select>
               <input
                 id="phoneNational"
                 formControlName="phoneNationalNumber"
                 type="tel"
+                inputmode="numeric"
+                autocomplete="tel-national"
                 placeholder="Número local"
                 class="phone-number-input"
+                (input)="onPhoneInput()"
               />
             </div>
+            @if (orderForm.get('phoneNationalNumber')?.touched) {
+              @if (orderForm.hasError('phone')) {
+                <p class="phone-hint phone-hint-error">
+                  Número inválido para {{ phoneCountryName() }}. Revisa el código de país y el
+                  número.
+                </p>
+              } @else if (phoneDisplay()) {
+                <p class="phone-hint">Se guardará como {{ phoneDisplay() }}</p>
+              }
+            }
           </div>
         </section>
 
@@ -130,6 +135,70 @@
           </div>
         </section>
 
+        <!-- Zona y forma de pago -->
+        <section class="form-section">
+          <h3 class="section-title">
+            <span class="section-icon">🛵</span>
+            Envío y pago
+          </h3>
+
+          <div class="form-row">
+            <label for="deliveryZone">
+              <span class="label-icon">📍</span>
+              Zona de entrega
+            </label>
+            <select
+              id="deliveryZone"
+              formControlName="deliveryZoneName"
+              (change)="onZoneChanged($any($event.target).value)"
+            >
+              <option [ngValue]="null">Sin zona / por confirmar</option>
+              @for (zone of zones(); track zone.place) {
+                <option [value]="zone.place">{{ zone.place }}</option>
+              }
+            </select>
+          </div>
+
+          @if (selectedZone(); as zone) {
+            <p class="hint">
+              Envío: {{ zone.fee | number: '1.0-2' }} {{ zone.feeCurrency }} ·
+              cobra {{ effectiveDeliveryOwner() }}
+              @if (zone.etaMinutes != null) {
+                · {{ zone.etaMinutes }} min
+              }
+              @if (zone.minimumOrder != null) {
+                · mínimo {{ zone.minimumOrder | number: '1.0-2' }} {{ zone.feeCurrency }}
+              }
+            </p>
+          }
+
+          @if (deliveryMode() === 'Custom') {
+            <div class="form-row">
+              <label for="feeOwnerOverride">
+                <span class="label-icon">💵</span>
+                ¿Quién cobra el envío en este pedido?
+              </label>
+              <select id="feeOwnerOverride" formControlName="deliveryFeeOwnerOverride">
+                <option [ngValue]="0">Restaurante</option>
+                <option [ngValue]="1">Mensajero</option>
+              </select>
+            </div>
+          }
+
+          <div class="form-row">
+            <label for="paymentCurrency">
+              <span class="label-icon">💳</span>
+              Moneda de pago al restaurante
+            </label>
+            <select id="paymentCurrency" formControlName="restaurantPaymentCurrency">
+              @for (currency of paymentCurrencies; track currency.value) {
+                <option [ngValue]="currency.value">{{ currency.label }}</option>
+              }
+            </select>
+            <p class="hint">{{ deliveryPaymentHint() }}</p>
+          </div>
+        </section>
+
         <!-- Reemplazar la sección de productos completa -->
         <section class="form-section">
           <h3 class="section-title">
@@ -185,6 +254,7 @@
                   class="remove-item"
                   (click)="removeItem(i)"
                   aria-label="Eliminar producto"
+                  appTooltip="Quitar producto"
                 >
                   🗑️
                 </button>

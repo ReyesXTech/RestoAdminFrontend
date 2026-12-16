@@ -13,6 +13,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <!-- Título de la página -->
     <title>RestoAdmin</title>
+    <script>
+      // Aplica el tema guardado antes de que arranque Angular (evita el destello
+      // claro al recargar). Oscuro es el predeterminado.
+      (function () {
+        try {
+          var stored = localStorage.getItem('dashboard-theme');
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+          if (theme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          } else {
+            document.documentElement.removeAttribute('data-theme');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <app-root></app-root>

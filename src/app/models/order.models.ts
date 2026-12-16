@@ -12,6 +12,9 @@ export interface CreateOrderCommand {
   deliveryAddress: AddressDto;
   desiredDeliveryTimeAtLocal: string;
   items: CreateOrderItemDto[];
+  deliveryZoneName?: string | null;
+  deliveryFeeOwnerOverride?: number | null; // 0 restaurante, 1 mensajero
+  restaurantPaymentCurrency?: Currency | null;
 }
 
 // ------------------- Obtener pedido por ID -------------------
@@ -41,7 +44,13 @@ export interface OrderDetailResponse {
   deliveryAddress: AddressDto;
   items: OrderItemDto[];
   totalAmount: number;
-  totalCurrency: Currency;
+  totalCurrency: Currency | string;
+  deliveryZoneName?: string | null;
+  deliveryFeeAmount?: number | null;
+  deliveryFeeCurrency?: string | null;
+  deliveryFeeOwner?: string | null; // Restaurant | Messenger
+  restaurantPaymentAmount: number;
+  restaurantPaymentCurrency: string;
   status: OrderStatus; // enum numérico
   creationAtLocalTime: string;
   desiredDeliveryTimeAtLocal: string;
@@ -71,7 +80,13 @@ export interface OrderListItemDto {
   deliveryAddress: string; // string formateado
   items: OrderItemDto[]; // misma estructura que en detalle
   totalAmount: number;
-  totalCurrency: Currency;
+  totalCurrency: Currency | string;
+  deliveryZoneName?: string | null;
+  deliveryFeeAmount?: number | null;
+  deliveryFeeCurrency?: string | null;
+  deliveryFeeOwner?: string | null;
+  restaurantPaymentAmount: number;
+  restaurantPaymentCurrency: string;
   status: OrderStatus;
   creationAtLocalTime: string;
   desiredDeliveryTimeAtLocal: string;

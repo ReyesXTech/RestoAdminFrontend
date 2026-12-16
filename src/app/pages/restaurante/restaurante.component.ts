@@ -5,6 +5,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { TenantProfileService } from '../../services/tenant-profile.service';
 import { TenantSettingsService } from '../../services/tenant-settings.service';
 import { DayHours, DeliveryZone, TenantProfile, UpdateTenantProfileRequest } from '../../models';
+import { TooltipDirective } from '../../shared/directives/tooltip.directive';
 
 interface ProfileForm {
   name: string;
@@ -29,6 +30,7 @@ interface ProfileForm {
   coverUrl: string;
   paymentInstructions: string;
   zones: DeliveryZone[];
+  deliveryFeeMode: string;
   courierEnabled: boolean;
 }
 
@@ -76,6 +78,7 @@ function emptyForm(): ProfileForm {
     coverUrl: '',
     paymentInstructions: '',
     zones: [],
+    deliveryFeeMode: 'Messenger',
     courierEnabled: false,
   };
 }
@@ -83,7 +86,7 @@ function emptyForm(): ProfileForm {
 @Component({
   selector: 'app-restaurante',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, TooltipDirective],
   templateUrl: './restaurante.component.html',
   styleUrls: ['./restaurante.component.scss'],
 })
@@ -141,6 +144,7 @@ export class RestauranteComponent implements OnInit {
       coverUrl: profile.coverUrl ?? '',
       paymentInstructions: profile.paymentInstructions ?? '',
       zones: this.parseZones(profile.deliveryZones),
+      deliveryFeeMode: profile.deliveryFeeMode || 'Messenger',
       courierEnabled: profile.courierEnabled,
     };
 
@@ -179,6 +183,8 @@ export class RestauranteComponent implements OnInit {
       fee: this.numberOrNull(zone.fee),
       etaMinutes: this.numberOrNull(zone.etaMinutes),
       minimumOrder: this.numberOrNull(zone.minimumOrder),
+      feeOwner: zone.feeOwner,
+      feeCurrency: zone.feeCurrency,
     }));
 
     if (zones.some((zone) => !zone.place)) {
@@ -224,6 +230,7 @@ export class RestauranteComponent implements OnInit {
       deliveryFee: null,
       minimumOrder: null,
       deliveryZones: zones.length ? JSON.stringify(zones) : null,
+      deliveryFeeMode: this.form.deliveryFeeMode,
       courierEnabled: this.form.courierEnabled,
       openingHoursJson: JSON.stringify(
         this.hours.map((hour) => ({
@@ -292,7 +299,14 @@ export class RestauranteComponent implements OnInit {
   }
 
   addZone(): void {
-    this.form.zones.push({ place: '', fee: null, etaMinutes: null, minimumOrder: null });
+    this.form.zones.push({
+      place: '',
+      fee: null,
+      etaMinutes: null,
+      minimumOrder: null,
+      feeOwner: 'Messenger',
+      feeCurrency: 'CUP',
+    });
   }
 
   removeZone(index: number): void {
@@ -308,6 +322,8 @@ export class RestauranteComponent implements OnInit {
         fee?: number;
         etaMinutes?: number | null;
         minimumOrder?: number | null;
+        feeOwner?: string;
+        feeCurrency?: string;
       }>;
 
       if (!Array.isArray(parsed)) return [];
@@ -317,6 +333,11 @@ export class RestauranteComponent implements OnInit {
         fee: typeof zone.fee === 'number' ? zone.fee : null,
         etaMinutes: typeof zone.etaMinutes === 'number' ? zone.etaMinutes : null,
         minimumOrder: typeof zone.minimumOrder === 'number' ? zone.minimumOrder : null,
+        feeOwner: zone.feeOwner === 'Restaurant' ? 'Restaurant' : 'Messenger',
+        feeCurrency:
+          zone.feeCurrency === 'USD' || zone.feeCurrency === 'EUR'
+            ? zone.feeCurrency
+            : 'CUP',
       }));
     } catch {
       return [];

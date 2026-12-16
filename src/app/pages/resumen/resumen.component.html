@@ -2,7 +2,7 @@
   <div class="dashboard-header">
     <div>
       <h1>Resumen</h1>
-      <p class="subtitle">Ventas de los últimos 7 días. Solo cuentan como venta los pedidos listos.</p>
+      <p class="subtitle">Ventas de productos de los últimos 7 días. Solo cuentan como venta los pedidos listos. Los envíos se muestran aparte.</p>
     </div>
     <button class="refresh-btn" (click)="refresh()" [disabled]="loading()">
       {{ loading() ? 'Cargando…' : 'Actualizar' }}
@@ -21,9 +21,22 @@
 
       @for (r of s.revenueByCurrency; track r.currency) {
         <div class="stat-card">
-          <span class="stat-label">Ventas ({{ r.currency }})</span>
+          <span class="stat-label">Ventas productos ({{ r.currency }})</span>
           <span class="stat-value">{{ r.amount | number: '1.0-2' }}</span>
           <span class="stat-hint">{{ r.orders }} pedidos listos</span>
+        </div>
+      }
+
+      @for (f of s.deliveryFees; track f.owner + f.currency) {
+        <div class="stat-card">
+          <span class="stat-label">
+            Envíos {{ f.owner === 'Restaurant' ? 'restaurante' : 'mensajero' }} ({{ f.currency }})
+          </span>
+          <span class="stat-value">{{ f.amount | number: '1.0-2' }}</span>
+          <span class="stat-hint">
+            {{ f.orders }} pedidos ·
+            {{ f.owner === 'Restaurant' ? 'ingreso del restaurante' : 'no es ingreso del restaurante' }}
+          </span>
         </div>
       }
 

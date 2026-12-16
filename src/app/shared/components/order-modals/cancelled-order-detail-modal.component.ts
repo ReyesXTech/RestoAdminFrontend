@@ -1,12 +1,13 @@
 import { Component, inject, input, output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { TooltipDirective } from '../../directives/tooltip.directive';
 import { OrderDetailResponse, OrderStatus } from '../../../models';
 import { TimeService } from '../../../services/time.service';
 
 @Component({
   selector: 'app-cancelled-order-detail-modal',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, TooltipDirective],
   templateUrl: './cancelled-order-detail-modal.component.html',
   styleUrls: ['./cancelled-order-detail-modal.component.scss'],
 })

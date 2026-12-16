@@ -26,6 +26,7 @@ export interface TenantProfile {
   deliveryFee?: number | null;
   minimumOrder?: number | null;
   deliveryZones?: string | null;
+  deliveryFeeMode: string;
   courierEnabled: boolean;
   paymentInstructions?: string | null;
   deliveryEstimateMinutes?: number | null;
@@ -46,9 +47,14 @@ export interface DayHours {
   close: string;
 }
 
+export type DeliveryFeeOwnerCode = 'Restaurant' | 'Messenger';
+export type DeliveryFeeCurrencyCode = 'CUP' | 'USD' | 'EUR';
+
 export interface DeliveryZone {
   place: string;
   fee: number | null;
   etaMinutes: number | null;
   minimumOrder: number | null;
+  feeOwner: DeliveryFeeOwnerCode;
+  feeCurrency: DeliveryFeeCurrencyCode;
 }

@@ -6,7 +6,7 @@
           <span class="header-icon">✏️</span>
           <h2>Editar Pedido</h2>
         </div>
-        <button class="close-btn" (click)="onClose()" aria-label="Cerrar">✕</button>
+        <button class="close-btn" (click)="onClose()" aria-label="Cerrar" appTooltip="Cerrar">✕</button>
       </div>
 
       <div class="modal-body">
@@ -36,24 +36,29 @@
                 Teléfono *
               </label>
               <div class="phone-input-group">
-                <select
-                  formControlName="phoneCountryCode"
-                  class="country-code-select"
-                  id="countryCode"
-                >
-                  @for (cc of countryCodes; track cc.code) {
-                    <option [value]="cc.code">{{ cc.code }} {{ cc.name }}</option>
-                  }
-                </select>
+                <app-phone-country-select formControlName="phoneCountryIso"></app-phone-country-select>
                 <input
                   id="phoneNationalNumber"
                   formControlName="phoneNationalNumber"
                   type="tel"
+                  inputmode="numeric"
+                  autocomplete="tel-national"
                   placeholder="Número local"
                   class="phone-number-input"
                   aria-label="Número de teléfono local"
+                  (input)="onPhoneInput()"
                 />
               </div>
+              @if (orderForm.get('phoneNationalNumber')?.touched) {
+                @if (orderForm.hasError('phone')) {
+                  <p class="phone-hint phone-hint-error">
+                    Número inválido para {{ phoneCountryName() }}. Revisa el código de país y el
+                    número.
+                  </p>
+                } @else if (phoneDisplay()) {
+                  <p class="phone-hint">Se guardará como {{ phoneDisplay() }}</p>
+                }
+              }
             </div>
           </section>
 
@@ -176,6 +181,7 @@
                     class="remove-item"
                     (click)="removeItem(i)"
                     aria-label="Eliminar producto"
+                    appTooltip="Quitar producto"
                   >
                     🗑️
                   </button>

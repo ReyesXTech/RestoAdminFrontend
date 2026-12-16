@@ -3,6 +3,15 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { DataService } from '../../services/data.service';
 import { ToastService } from '../../services/toast.service';
+import { TooltipDirective } from '../../shared/directives/tooltip.directive';
+import {
+  CountryCode,
+  DEFAULT_PHONE_COUNTRY,
+  isValidPhone,
+  parseStoredPhone,
+  toE164,
+} from '../../shared/phone/phone.utils';
+import { PhoneCountrySelectComponent } from '../../shared/components/phone-country-select/phone-country-select.component';
 import { UserResponse, UserRole } from '../../models';
 import { TooltipService } from '../../services/tooltip.service';
 import { Router } from '@angular/router';
@@ -10,7 +19,7 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-usuarios',
   standalone: true,
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, TooltipDirective, PhoneCountrySelectComponent],
   templateUrl: './usuarios.component.html',
   styleUrls: ['./usuarios.component.scss'],
 })
@@ -27,15 +36,6 @@ export class UsuariosComponent implements OnInit {
 
   readonly roles: UserRole[] = [UserRole.Admin, UserRole.Operador];
 
-  // Lista de códigos de país
-  readonly countryCodes = [
-    { code: '+53', name: 'Cuba' },
-    { code: '+1', name: 'EE.UU./Canadá' },
-    { code: '+34', name: 'España' },
-    { code: '+52', name: 'México' },
-    { code: '+54', name: 'Argentina' },
-  ];
-
   showDeleteModal = signal(false);
   userToDelete = signal<UserResponse | null>(null);
 
@@ -45,7 +45,7 @@ export class UsuariosComponent implements OnInit {
 
   formName = '';
   formEmail = '';
-  formPhoneCountryCode = '+53';
+  formPhoneCountryIso: CountryCode = DEFAULT_PHONE_COUNTRY;
   formPhoneNationalNumber = '';
   formRole: UserRole = UserRole.Operador;
   formPassword = '';
@@ -74,7 +74,7 @@ export class UsuariosComponent implements OnInit {
   openAddModal(): void {
     this.formName = '';
     this.formEmail = '';
-    this.formPhoneCountryCode = '+53';
+    this.formPhoneCountryIso = DEFAULT_PHONE_COUNTRY;
     this.formPhoneNationalNumber = '';
     this.formPassword = '';
     this.formRole = UserRole.Operador;
@@ -86,9 +86,9 @@ export class UsuariosComponent implements OnInit {
   openEditModal(user: UserResponse): void {
     this.formName = user.fullName;
     this.formEmail = user.email ?? '';
-    // Dividir el teléfono en código y número
-    const phoneInfo = this.parsePhone(user.phone || '');
-    this.formPhoneCountryCode = phoneInfo.countryCode;
+    // Dividir el teléfono en país y número
+    const phoneInfo = parseStoredPhone(user.phone || '');
+    this.formPhoneCountryIso = phoneInfo.countryIso;
     this.formPhoneNationalNumber = phoneInfo.nationalNumber;
     this.formRole = this.normalizeRole(user.role);
     this.formPassword = '';
@@ -100,13 +100,21 @@ export class UsuariosComponent implements OnInit {
   openInviteModal(): void {
     this.formName = '';
     this.formEmail = '';
-    this.formPhoneCountryCode = '+53';
+    this.formPhoneCountryIso = DEFAULT_PHONE_COUNTRY;
     this.formPhoneNationalNumber = '';
     this.formPassword = '';
     this.formRole = UserRole.Operador;
     this.showModal = true;
     this.editingId = null;
     this.modalMode = 'invite';
+  }
+
+  /** Deja solo dígitos en el número local (máx. 15, límite de E.164). */
+  onPhoneInput(): void {
+    const digits = this.formPhoneNationalNumber.replace(/\D/g, '').slice(0, 15);
+    if (digits !== this.formPhoneNationalNumber) {
+      this.formPhoneNationalNumber = digits;
+    }
   }
 
   closeModal(): void {
@@ -147,22 +155,6 @@ export class UsuariosComponent implements OnInit {
     return UserRole.Operador;
   }
 
-  private parsePhone(phone: string): { countryCode: string; nationalNumber: string } {
-    // Buscar código de país conocido al inicio
-    const matchedCode = this.countryCodes.find((c) => phone.startsWith(c.code));
-    if (matchedCode) {
-      // Extraer el número nacional (el resto después del código) y quitar espacios
-      const rawNational = phone.substring(matchedCode.code.length).replace(/\s/g, '');
-      return {
-        countryCode: matchedCode.code,
-        nationalNumber: rawNational,
-      };
-    }
-    // Fallback: asumimos +53 y el número completo (sin espacios)
-    const cleanPhone = phone.replace(/\s/g, '');
-    return { countryCode: '+53', nationalNumber: cleanPhone };
-  }
-
   async saveUser(): Promise<void> {
     if (!this.formName.trim() || !this.formPhoneNationalNumber.trim()) return;
 
@@ -172,7 +164,12 @@ export class UsuariosComponent implements OnInit {
       return;
     }
 
-    const fullPhone = this.formPhoneCountryCode + this.formPhoneNationalNumber;
+    if (!isValidPhone(this.formPhoneCountryIso, this.formPhoneNationalNumber)) {
+      this.toastService.show('Número de teléfono inválido para el país seleccionado', 'error');
+      return;
+    }
+
+    const fullPhone = toE164(this.formPhoneCountryIso, this.formPhoneNationalNumber);
 
     try {
       if (this.modalMode === 'invite') {
@@ -207,8 +204,10 @@ export class UsuariosComponent implements OnInit {
       }
       this.closeModal();
       this.dataService.loadUsers();
+      this.toastService.show('Usuario guardado', 'success');
     } catch (error) {
       console.error('Error saving user', error);
+      this.toastService.show('No se pudo guardar el usuario', 'error');
     }
   }
 
@@ -226,8 +225,10 @@ export class UsuariosComponent implements OnInit {
         this.showDeleteModal.set(false);
         this.userToDelete.set(null);
         this.dataService.loadUsers();
+        this.toastService.show('Usuario eliminado', 'success');
       } catch (error) {
         console.error('Error deleting user', error);
+        this.toastService.show('No se pudo eliminar el usuario', 'error');
       }
     }
   }

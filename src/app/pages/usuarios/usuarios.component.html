@@ -119,7 +119,7 @@
     <div class="modal-content modal-fade-in" (click)="$event.stopPropagation()">
       <div class="modal-header">
         <h3>{{ modalMode === 'add' ? 'Nuevo Usuario' : modalMode === 'edit' ? 'Editar Usuario' : 'Invitar Usuario' }}</h3>
-        <button (click)="closeModal()" class="close-btn">
+        <button (click)="closeModal()" class="close-btn" appTooltip="Cerrar">
           <svg
             class="w-6 h-6"
             viewBox="0 0 24 24"
@@ -151,21 +151,18 @@
         <div class="form-group">
           <label>Número de Teléfono</label>
           <div class="phone-input-group">
-            <select
-              [(ngModel)]="formPhoneCountryCode"
-              name="phoneCountryCode"
-              class="country-code-select"
-            >
-              @for (cc of countryCodes; track cc.code) {
-                <option [value]="cc.code">{{ cc.code }} {{ cc.name }}</option>
-              }
-            </select>
+            <app-phone-country-select
+              [(ngModel)]="formPhoneCountryIso"
+              name="phoneCountryIso"
+            ></app-phone-country-select>
             <input
               [(ngModel)]="formPhoneNationalNumber"
               name="phoneNationalNumber"
               type="tel"
+              inputmode="numeric"
               placeholder="Número local"
               class="phone-number-input"
+              (input)="onPhoneInput()"
             />
           </div>
         </div>

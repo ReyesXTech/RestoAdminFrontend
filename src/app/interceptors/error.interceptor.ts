@@ -23,15 +23,19 @@ export const errorInterceptorFn: HttpInterceptorFn = (
   const toastService = inject(ToastService);
   const router = inject(Router);
   const isAuthCall = req.url.includes('/auth/');
+  // El panel de WhatsApp muestra sus propios toasts y no debe reejecutar
+  // acciones delicadas como desconectar o eliminar una instancia.
+  const isWhatsAppCall = req.url.includes('/whatsapp/');
 
   // En los endpoints de auth el error lo maneja la propia pantalla (login,
   // recuperación, invitación). Aquí no mostramos toast ni reintentamos.
   const source = next(req);
-  const withRetry = isAuthCall ? source : source.pipe(retry({ count: 1, delay: 500 }));
+  const withRetry =
+    isAuthCall || isWhatsAppCall ? source : source.pipe(retry({ count: 1, delay: 500 }));
 
   return withRetry.pipe(
     catchError((error: HttpErrorResponse) => {
-      if (isAuthCall) {
+      if (isAuthCall || isWhatsAppCall) {
         return throwError(() => error);
       }
 

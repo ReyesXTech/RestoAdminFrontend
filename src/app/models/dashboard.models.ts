@@ -16,6 +16,13 @@ export interface HourCount {
   orders: number;
 }
 
+export interface DeliveryFeeSummary {
+  owner: string;
+  currency: string;
+  amount: number;
+  orders: number;
+}
+
 export interface AnalyticsSummary {
   days: number;
   totalOrders: number;
@@ -23,6 +30,7 @@ export interface AnalyticsSummary {
   readyOrders: number;
   cancelledOrders: number;
   revenueByCurrency: CurrencyAmount[];
+  deliveryFees: DeliveryFeeSummary[];
   topProducts: TopProduct[];
   peakHours: HourCount[];
 }

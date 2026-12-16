@@ -15,12 +15,14 @@ export class ToastService {
 
   show(message: string, type: 'success' | 'error' | 'info' = 'success'): void {
     const id = ++this.toastId;
-    this._toasts.update(toasts => [...toasts, { id, message, type }]);
 
-    // Auto-dismiss after 3 seconds
+    // Se mantienen como máximo 4 visibles a la vez.
+    this._toasts.update((toasts) => [...toasts.slice(-3), { id, message, type }]);
+
+    // Auto-dismiss after 4 seconds
     setTimeout(() => {
       this.dismiss(id);
-    }, 3000);
+    }, 4000);
   }
 
   dismiss(id: number): void {

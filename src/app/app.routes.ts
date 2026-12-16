@@ -82,6 +82,11 @@ export const routes: Routes = [
           import('./pages/restaurante/restaurante.component').then(m => m.RestauranteComponent),
       },
       {
+        path: 'whatsapp',
+        loadComponent: () =>
+          import('./pages/whatsapp/whatsapp.component').then(m => m.WhatsAppComponent),
+      },
+      {
         path: 'ayuda',
         loadComponent: () =>
           import('./pages/ayuda/ayuda.component').then(m => m.AyudaComponent),

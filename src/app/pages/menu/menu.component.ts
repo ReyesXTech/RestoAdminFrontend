@@ -5,17 +5,20 @@ import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
 import { DataService } from '../../services/data.service';
 import { ProductCategory, ProductResponse, Currency } from '../../models';
 import { TooltipService } from '../../services/tooltip.service';
+import { ToastService } from '../../services/toast.service';
+import { TooltipDirective } from '../../shared/directives/tooltip.directive';
 
 @Component({
   selector: 'app-menu',
   standalone: true,
-  imports: [FormsModule, CommonModule],
+  imports: [FormsModule, CommonModule, TooltipDirective],
   templateUrl: './menu.component.html',
   styleUrls: ['./menu.component.scss'],
 })
 export class MenuComponent implements OnInit, OnDestroy {
   private dataService = inject(DataService);
   private tooltipService = inject(TooltipService);
+  private toastService = inject(ToastService);
 
   readonly menuItems = this.dataService.menuItems;
   readonly loading = this.dataService.productsLoading;
@@ -454,8 +457,10 @@ export class MenuComponent implements OnInit, OnDestroy {
       }
       this.closeModal();
       this.applyFilters();
+      this.toastService.show('Producto guardado', 'success');
     } catch (error) {
       console.error('Error saving product', error);
+      this.toastService.show('No se pudo guardar el producto', 'error');
     }
   }
 
@@ -483,6 +488,11 @@ export class MenuComponent implements OnInit, OnDestroy {
         tags: item.tags,
         allergens: item.allergens,
       });
+
+      this.toastService.show(
+        newActiveState ? 'Producto disponible' : 'Producto pausado',
+        'success',
+      );
     } catch (error) {
       // Revertir cambio
       this.dataService.updateLocalMenuItems((items: ProductResponse[]) =>
@@ -491,6 +501,7 @@ export class MenuComponent implements OnInit, OnDestroy {
         ),
       );
       console.error('Error al cambiar disponibilidad', error);
+      this.toastService.show('No se pudo actualizar la disponibilidad', 'error');
     }
   }
 
@@ -507,8 +518,10 @@ export class MenuComponent implements OnInit, OnDestroy {
         this.showDeleteModal.set(false);
         this.itemToDelete.set(null);
         this.applyFilters();
+        this.toastService.show('Producto eliminado', 'success');
       } catch (error) {
         console.error('Error deleting product', error);
+        this.toastService.show('No se pudo eliminar el producto', 'error');
       }
     }
   }

@@ -228,7 +228,7 @@
 .zone-head,
 .zone-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 0.8fr)) 2rem;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 0.75fr)) minmax(0, 0.9fr) minmax(0, 0.6fr) 2rem;
   align-items: center;
   gap: 0.5rem;
 }
@@ -250,7 +250,8 @@
     border-bottom: 0;
   }
 
-  input {
+  input,
+  select {
     width: 100%;
     padding: 0.5rem 0.6rem;
     border: 1px solid var(--border);
@@ -265,6 +266,43 @@
       border-color: var(--brand);
       box-shadow: 0 0 0 3px var(--focus-ring);
     }
+  }
+}
+
+.delivery-mode-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0.7rem 0;
+}
+
+.mode-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  cursor: pointer;
+
+  input {
+    align-self: flex-start;
+  }
+
+  strong {
+    font-size: var(--text-sm);
+  }
+
+  span {
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    line-height: 1.35;
+  }
+
+  &.active {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px var(--focus-ring);
   }
 }
 
@@ -464,6 +502,10 @@
 
   .hours-row input[type='time'] {
     grid-column: auto;
+  }
+
+  .delivery-mode-grid {
+    grid-template-columns: 1fr;
   }
 
   .zone-head {

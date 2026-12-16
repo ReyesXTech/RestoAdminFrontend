@@ -5,6 +5,9 @@
 // Los componentes NO deben usar hex ni tamaños fuera de esta escala.
 
 :root {
+  // Controles nativos (puntos de contraseña, selects, date pickers) según tema.
+  color-scheme: light;
+
   // ---------- Tipografía ----------
   --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -158,6 +161,8 @@
 // DARK THEME — paleta propia, no inversión
 // ==========================================
 [data-theme='dark'] {
+  color-scheme: dark;
+
   // Superficies
   --bg-canvas: #0f1115;
   --bg-surface: #171a21;

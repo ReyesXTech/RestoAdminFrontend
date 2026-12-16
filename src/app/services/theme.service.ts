@@ -10,7 +10,7 @@ const PREVIEW_STORAGE_KEY = 'dashboard-preview-enabled';
   providedIn: 'root',
 })
 export class ThemeService {
-  private readonly themeSignal = signal<Theme>('light');
+  private readonly themeSignal = signal<Theme>('dark');
   private readonly previewEnabledSignal = signal<boolean>(true);
   private readonly isBrowser: boolean;
 
@@ -22,10 +22,10 @@ export class ThemeService {
   constructor(@Inject(PLATFORM_ID) platformId: Object) {
     this.isBrowser = isPlatformBrowser(platformId);
 
-    // Initialize theme from localStorage or default to light
+    // Initialize theme from localStorage or default to dark
     if (this.isBrowser) {
       const storedTheme = localStorage.getItem(THEME_STORAGE_KEY) as Theme | null;
-      const initialTheme = storedTheme || 'light';
+      const initialTheme: Theme = storedTheme === 'light' || storedTheme === 'dark' ? storedTheme : 'dark';
       this.themeSignal.set(initialTheme);
       this.applyTheme(initialTheme);
 
