@@ -2,11 +2,12 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DataService } from '../../services/data.service';
+import { TooltipDirective } from '../../shared/directives/tooltip.directive';
 
 @Component({
   selector: 'app-accept-invitation',
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, TooltipDirective],
   templateUrl: './accept-invitation.component.html',
   styleUrls: ['../login/login.component.scss'],
 })
@@ -19,18 +20,35 @@ export class AcceptInvitationComponent {
   password = '';
   confirmPassword = '';
 
+  showPassword = signal(false);
+  showConfirmPassword = signal(false);
   done = signal(false);
   loading = signal(false);
   error = signal('');
 
+  get hasMinLength(): boolean {
+    return this.password.length >= 8;
+  }
+
+  get hasLetterAndNumber(): boolean {
+    return /[A-Za-z]/.test(this.password) && /[0-9]/.test(this.password);
+  }
+
   get isValid(): boolean {
     return (
       this.token.length > 0 &&
-      this.password.length >= 10 &&
-      /[A-Za-z]/.test(this.password) &&
-      /[0-9]/.test(this.password) &&
+      this.hasMinLength &&
+      this.hasLetterAndNumber &&
       this.password === this.confirmPassword
     );
+  }
+
+  togglePassword(): void {
+    this.showPassword.update((visible) => !visible);
+  }
+
+  toggleConfirmPassword(): void {
+    this.showConfirmPassword.update((visible) => !visible);
   }
 
   async onSubmit(): Promise<void> {

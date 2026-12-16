@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test';
 
+const ADMIN_IDENTIFIER =
+  process.env['E2E_ADMIN_IDENTIFIER'] ?? 'rafa.ale.reyes.trabajo@gmail.com';
+
 test('el login rechaza credenciales incorrectas, acepta las correctas y el logout cierra la sesión', async ({
   browser,
 }) => {
@@ -8,7 +11,7 @@ test('el login rechaza credenciales incorrectas, acepta las correctas y el logou
   const page = await context.newPage();
 
   await page.goto('/login');
-  await page.fill('#identifier', 'admin');
+  await page.fill('#identifier', ADMIN_IDENTIFIER);
   await page.fill('#password', 'clave-incorrecta');
   await page.getByRole('button', { name: /acceder al panel/i }).click();
   await expect(page.locator('.error-message')).toContainText('Credenciales incorrectas');

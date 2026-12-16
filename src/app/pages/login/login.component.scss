@@ -243,11 +243,17 @@ input::-ms-clear {
   transition: all 150ms ease;
 }
 
-.submit-btn:hover {
+.submit-btn:hover:not(:disabled) {
   background-color: var(--button-primary-bg-hover);
 }
 
-.submit-btn:active {
+.submit-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.submit-btn:active:not(:disabled) {
   transform: scale(0.98);
 }
 
@@ -277,5 +283,34 @@ input::-ms-clear {
 
   &:hover {
     text-decoration: underline;
+  }
+}
+
+.password-rules {
+  list-style: none;
+  margin: -6px 0 14px;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    &::before {
+      content: "•";
+      font-weight: var(--weight-bold);
+    }
+
+    &.is-ok {
+      color: var(--success);
+
+      &::before {
+        content: "✓";
+      }
+    }
   }
 }
