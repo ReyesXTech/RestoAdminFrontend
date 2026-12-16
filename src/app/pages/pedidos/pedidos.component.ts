@@ -72,10 +72,9 @@ export class PedidosComponent implements OnInit {
 
   onOrderUpdated(): void {
     this.closeEditModal();
-    // Refrescar ambas listas
+    // Refrescar ambas listas (la toast de éxito la muestra el modal de edición).
     this.dataService.loadPendingOrders();
     this.dataService.loadReadyOrders();
-    this.toastService.show('Pedido actualizado exitosamente', 'success');
   }
 
   ngOnInit(): void {
