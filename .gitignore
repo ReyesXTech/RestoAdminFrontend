@@ -50,3 +50,8 @@ Thumbs.db
 server.log
 
 /.angular
+
+# Playwright (sesión guardada, reportes y trazas)
+/e2e/.auth
+/playwright-report
+/test-results
