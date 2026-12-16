@@ -5,6 +5,7 @@ import { TenantSettingsService } from '../services/tenant-settings.service';
 import { UserRole } from '../models';
 import { SettingsModalComponent } from '../shared/components/settings-modal/settings-modal.component';
 import { TooltipDirective } from '../shared/directives/tooltip.directive';
+import { ThemeService } from '../services/theme.service';
 
 const SIDEBAR_STORAGE_KEY = 'sidebar-collapsed';
 
@@ -19,6 +20,7 @@ export class LayoutComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private dataService = inject(DataService);
   private tenantSettings = inject(TenantSettingsService);
+  readonly themeService = inject(ThemeService);
 
   currentUser = this.dataService.currentUser;
   settingsModalOpen = signal(false);

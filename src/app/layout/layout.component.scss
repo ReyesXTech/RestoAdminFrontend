@@ -217,24 +217,29 @@
 }
 
 .brand-logo {
-  width: 40px;
-  height: 40px;
-  background: linear-gradient(135deg, var(--logo-tile-bg) 0%, var(--brand-soft) 100%);
-  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  background: var(--logo-tile-bg);
+  border: 1px solid var(--sidebar-border);
+  border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  flex-shrink: 0;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
 }
 
-.brand-logo span {
-  color: var(--logo-tile-text);
-  font-size: var(--text-xs);
-  font-weight: var(--weight-bold);
-  text-align: center;
-  line-height: 1.2;
-  padding: 2px;
+.brand-logo--dark {
+  background: var(--bg-canvas);
+  border-color: var(--sidebar-accent);
+}
+
+.brand-logo-img {
+  width: auto;
+  height: 34px;
+  object-fit: contain;
+  display: block;
 }
 
 /* Específico del footer: la regla genérica .brand-name (badge del header)

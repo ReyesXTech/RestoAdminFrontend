@@ -127,11 +127,15 @@
     <!-- Sidebar Footer -->
     <div class="sidebar-footer">
       <div class="brand-section">
-        <div class="brand-logo">
-          <span>MC</span>
+        <div class="brand-logo" [class.brand-logo--dark]="themeService.isDark()">
+          <img
+            [src]="themeService.isDark() ? '/billy-dark.png' : '/billy-light.png'"
+            alt="Billy"
+            class="brand-logo-img"
+          />
         </div>
         <div class="brand-copy">
-          <span class="brand-name">Mesa Cero</span>
+          <span class="brand-name">Billy</span>
           <span class="brand-tagline">Tecnología para restaurantes</span>
         </div>
       </div>
