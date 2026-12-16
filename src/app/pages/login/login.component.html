@@ -15,15 +15,15 @@
     <div class="login-card">
       <form class="login-form" (ngSubmit)="onSubmit()">
         <div class="form-group">
-          <label for="identifier">Email o usuario</label>
+          <label for="identifier">Email</label>
           <input
             id="identifier"
             name="identifier"
-            type="text"
+            type="email"
             [(ngModel)]="identifier"
             required
             placeholder="tu@email.com"
-            autocomplete="username"
+            autocomplete="email"
             [disabled]="loading()"
           />
         </div>

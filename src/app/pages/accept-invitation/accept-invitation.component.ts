@@ -34,12 +34,16 @@ export class AcceptInvitationComponent {
     return /[A-Za-z]/.test(this.password) && /[0-9]/.test(this.password);
   }
 
+  get passwordsMatch(): boolean {
+    return this.password.length > 0 && this.password === this.confirmPassword;
+  }
+
   get isValid(): boolean {
     return (
       this.token.length > 0 &&
       this.hasMinLength &&
       this.hasLetterAndNumber &&
-      this.password === this.confirmPassword
+      this.passwordsMatch
     );
   }
 

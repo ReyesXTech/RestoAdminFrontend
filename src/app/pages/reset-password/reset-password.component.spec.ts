@@ -76,4 +76,31 @@ describe('ResetPasswordComponent', () => {
 
     expect(button.disabled).toBe(false);
   });
+
+  it('la checklist bajo los campos explica qué falta y se completa en vivo', async () => {
+    const items = () =>
+      Array.from(
+        fixture.nativeElement.querySelectorAll('.password-rules li') as NodeListOf<HTMLElement>,
+      );
+    const newPass: HTMLInputElement = fixture.nativeElement.querySelector('#newPassword');
+    const confirm: HTMLInputElement = fixture.nativeElement.querySelector('#confirmPassword');
+
+    expect(items()).toHaveLength(3);
+    expect(items().every((item) => !item.classList.contains('is-ok'))).toBe(true);
+
+    newPass.value = 'Admin123!';
+    newPass.dispatchEvent(new Event('input'));
+    confirm.value = 'Admin123!';
+    confirm.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(items().every((item) => item.classList.contains('is-ok'))).toBe(true);
+
+    confirm.value = 'Otra123!';
+    confirm.dispatchEvent(new Event('input'));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(items()[2].classList.contains('is-error')).toBe(true);
+    expect(items()[2].classList.contains('is-ok')).toBe(false);
+  });
 });

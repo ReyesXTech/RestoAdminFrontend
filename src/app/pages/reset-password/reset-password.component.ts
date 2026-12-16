@@ -34,12 +34,16 @@ export class ResetPasswordComponent {
     return /[A-Za-z]/.test(this.newPassword) && /[0-9]/.test(this.newPassword);
   }
 
+  get passwordsMatch(): boolean {
+    return this.newPassword.length > 0 && this.newPassword === this.confirmPassword;
+  }
+
   get isValid(): boolean {
     return (
       this.token.length > 0 &&
       this.hasMinLength &&
       this.hasLetterAndNumber &&
-      this.newPassword === this.confirmPassword
+      this.passwordsMatch
     );
   }
 

@@ -1,5 +1,5 @@
 export interface LoginCommand {
-  /** Email o nombre de usuario. El backend acepta ambos. */
+  /** Email con el que se inicia sesión (único en todo el sistema). */
   identifier: string;
   password: string;
 }

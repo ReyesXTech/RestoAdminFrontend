@@ -312,5 +312,13 @@ input::-ms-clear {
         content: "✓";
       }
     }
+
+    &.is-error {
+      color: var(--danger);
+
+      &::before {
+        content: "✕";
+      }
+    }
   }
 }

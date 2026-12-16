@@ -61,4 +61,19 @@ describe('AcceptInvitationComponent', () => {
 
     expect(button.disabled).toBe(false);
   });
+
+  it('la checklist bajo los campos explica qué falta', () => {
+    const items = () =>
+      Array.from(
+        fixture.nativeElement.querySelectorAll('.password-rules li') as NodeListOf<HTMLElement>,
+      );
+
+    expect(items()).toHaveLength(3);
+    expect(items().every((item) => !item.classList.contains('is-ok'))).toBe(true);
+
+    component.password = 'Admin123!';
+    component.confirmPassword = 'Admin123!';
+    fixture.detectChanges();
+    expect(items().every((item) => item.classList.contains('is-ok'))).toBe(true);
+  });
 });
